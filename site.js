@@ -2,10 +2,34 @@
   "use strict";
 
   const RELEASE = window.SKIFF_RELEASE;
-  if (!RELEASE) return;
+  const I18N = window.SKIFF_I18N;
+  if (!RELEASE || !I18N) return;
+
+  const UI = I18N.UI;
+  const getLang = () => I18N.getLang();
+
+  // Initialize i18n first so static DOM matches detected/saved/query language.
+  I18N.init();
+
+  function getPlatformCopy(item, lang) {
+    if (lang !== "en") return item;
+    const en = I18N.PLATFORM_EN && I18N.PLATFORM_EN[item.id];
+    return en ? Object.assign({}, item, en) : item;
+  }
+
+  function localizeBadge(badge, lang) {
+    if (!badge || lang !== "en") return badge;
+    return (UI.badges && UI.badges[badge]) || badge;
+  }
+
+  function localizeNote(note, lang) {
+    if (!note || lang !== "en") return note;
+    return (UI.notes && UI.notes[note]) || note;
+  }
 
   const DEMO_MODES = {
     quanpin: {
+      modeKey: "quanpin",
       label: "全拼",
       input: "qingzhouyiguowanzhongshan",
       preedit: "qing'zhou'yi'guo'wan'zhong'shan",
@@ -19,6 +43,7 @@
       ],
     },
     calc: {
+      modeKey: "calc",
       label: "拼写 Plus",
       input: "=128*3.5",
       preedit: "=128*3.5",
@@ -30,6 +55,7 @@
       ],
     },
     fx: {
+      modeKey: "fx",
       label: "拼写 Plus",
       input: "=100usd",
       preedit: "=100usd",
@@ -41,6 +67,7 @@
       ],
     },
     umode: {
+      modeKey: "umode",
       label: "U 模式拆字",
       input: "uhuohuo",
       preedit: "u'huo'huo",
@@ -52,6 +79,7 @@
       ],
     },
     xiaohe: {
+      modeKey: "xiaohe",
       label: "小鹤双拼",
       input: "qsvuyigowjvssj",
       preedit: "qing'zhou'yi'guo'wan'zhong'shan",
@@ -65,6 +93,7 @@
       ],
     },
     t9: {
+      modeKey: "t9",
       label: "T9 九宫格",
       input: "94463684744",
       preedit: "zhi'neng'ti'shi",
@@ -419,8 +448,10 @@
     const trimmed = raw.trim();
     if (!trimmed) {
       return {
+        modeKey: "idle",
         label: "待输入",
-        preedit: "输入拼音、算式、换算或 U 模式拆字",
+        preeditIsIdle: true,
+        preedit: UI.idlePreedit[getLang()],
         latency: "0.01 ms",
         candidates: [
           { text: "轻舟已过万重山", badge: "示例" },
@@ -439,6 +470,7 @@
     if (eqExpr !== null) {
       if (!eqExpr) {
         return {
+          modeKey: "calc",
           label: "拼写 Plus",
           preedit: "=",
           latency: "0.01 ms",
@@ -456,6 +488,7 @@
         const unit = unitMatch[2].toLowerCase();
         if (unit === "usd" || unit === "$") {
           return {
+            modeKey: "fx",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.04 ms",
@@ -468,6 +501,7 @@
         }
         if (unit === "cny" || unit === "rmb") {
           return {
+            modeKey: "fx",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.04 ms",
@@ -479,6 +513,7 @@
         }
         if (unit === "eur") {
           return {
+            modeKey: "fx",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.04 ms",
@@ -490,6 +525,7 @@
         }
         if (unit === "jpy") {
           return {
+            modeKey: "fx",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.04 ms",
@@ -498,6 +534,7 @@
         }
         if (unit === "hkd") {
           return {
+            modeKey: "fx",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.04 ms",
@@ -506,6 +543,7 @@
         }
         if (unit === "kg") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -517,6 +555,7 @@
         }
         if (unit === "lb" || unit === "lbs") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -528,6 +567,7 @@
           const feet = Math.floor(totalIn / 12);
           const inches = totalIn - feet * 12;
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -539,6 +579,7 @@
         }
         if (unit === "km") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -547,6 +588,7 @@
         }
         if (unit === "mi" || unit === "mile") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -555,6 +597,7 @@
         }
         if (unit === "c") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -563,6 +606,7 @@
         }
         if (unit === "f") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -571,6 +615,7 @@
         }
         if (unit === "mb") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -579,6 +624,7 @@
         }
         if (unit === "gb") {
           return {
+            modeKey: "calc",
             label: "拼写 Plus",
             preedit: trimmed,
             latency: "0.03 ms",
@@ -597,7 +643,7 @@
         ];
         const rmb = toRmbUpper(val);
         if (rmb) candidates.push({ text: rmb, badge: "大写" });
-        return { label: "拼写 Plus", preedit: trimmed, latency: "0.03 ms", candidates };
+        return { modeKey: "calc", label: "拼写 Plus", preedit: trimmed, latency: "0.03 ms", candidates };
       }
     }
 
@@ -609,6 +655,7 @@
     if (UMODE_MAP[lower]) {
       const hit = UMODE_MAP[lower];
       return {
+        modeKey: "umode",
         label: "U 模式拆字",
         preedit: trimmed,
         latency: "0.05 ms",
@@ -625,6 +672,7 @@
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
       return {
+        modeKey: "date",
         label: "日期快捷",
         preedit: trimmed,
         latency: "0.02 ms",
@@ -645,6 +693,7 @@
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
       return {
+        modeKey: "time",
         label: "时间快捷",
         preedit: trimmed,
         latency: "0.02 ms",
@@ -657,6 +706,7 @@
 
     if (lower === "skiff" || lower === "qingzhou") {
       return {
+        modeKey: "quanpin",
         label: "全拼",
         preedit: "qing'zhou",
         latency: "0.08 ms",
@@ -670,6 +720,7 @@
     }
 
     return {
+      modeKey: "demo",
       label: "模拟演示",
       preedit: trimmed,
       latency: "0.12 ms",
@@ -682,11 +733,17 @@
   }
 
   function copyText(text, buttonEl) {
+    const lang = getLang();
+    const copiedLabel = UI.copied[lang];
+    if (!buttonEl.dataset.origLabel || (buttonEl.textContent !== UI.copied.zh && buttonEl.textContent !== UI.copied.en)) {
+      buttonEl.dataset.origLabel = buttonEl.textContent;
+    }
     const done = () => {
-      const prev = buttonEl.textContent;
-      buttonEl.textContent = "已复制";
-      window.setTimeout(() => {
-        buttonEl.textContent = prev;
+      buttonEl.textContent = copiedLabel;
+      if (buttonEl._copyTimer) window.clearTimeout(buttonEl._copyTimer);
+      buttonEl._copyTimer = window.setTimeout(() => {
+        buttonEl.textContent = UI.copy[getLang()] || buttonEl.dataset.origLabel;
+        buttonEl._copyTimer = null;
       }, 1600);
     };
     if (navigator.clipboard && window.isSecureContext) {
@@ -724,23 +781,31 @@
     const primaryNote = document.getElementById("primary-cta-note");
     if (!primaryCta || !primaryNote) return;
 
+    const lang = getLang();
+    primaryCta.removeAttribute("target");
+    primaryCta.removeAttribute("rel");
+
     if (detected === "windows" || detected === "macos" || detected === "android") {
-      const info = RELEASE[detected];
+      const info = getPlatformCopy(RELEASE[detected], lang);
       primaryCta.textContent = info.ctaLabel;
       primaryCta.setAttribute("href", info.url);
-      primaryNote.textContent = `已识别当前系统为 ${info.name}，安装包 ${RELEASE.version}（${info.size}）。`;
+      primaryNote.textContent = UI.heroDetectedNote[lang](info.name, RELEASE.version, info.size);
     } else if (detected === "ios") {
       if (RELEASE.ios.testflightUrl) {
-        primaryCta.textContent = "前往 TestFlight 安装";
+        primaryCta.textContent = UI.tfInstall[lang];
         primaryCta.setAttribute("href", RELEASE.ios.testflightUrl);
         primaryCta.setAttribute("target", "_blank");
         primaryCta.setAttribute("rel", "noopener noreferrer");
-        primaryNote.textContent = "iOS 端通过 Apple TestFlight 分发。";
+        primaryNote.textContent = UI.heroIosReadyNote[lang];
       } else {
-        primaryCta.textContent = "查看 iOS TestFlight 说明";
+        primaryCta.textContent = UI.tfViewInfo[lang];
         primaryCta.setAttribute("href", "download.html#ios");
-        primaryNote.textContent = "iOS 端暂时仅通过 TestFlight 分发，公开链接即将开放。";
+        primaryNote.textContent = UI.heroIosPendingNote[lang];
       }
+    } else {
+      primaryCta.textContent = UI.heroCtaPrimaryFallback[lang];
+      primaryCta.setAttribute("href", "download.html");
+      primaryNote.textContent = UI.heroNoteFallback[lang];
     }
   }
 
@@ -748,9 +813,12 @@
     const strip = document.getElementById("home-platform-strip");
     if (!strip) return;
 
+    const lang = getLang();
+    const sep = lang === "en" ? " · " : "，";
     const ordered = [RELEASE.windows, RELEASE.macos, RELEASE.android, RELEASE.ios];
     strip.innerHTML = "";
-    for (const item of ordered) {
+    for (const rawItem of ordered) {
+      const item = getPlatformCopy(rawItem, lang);
       const cell = document.createElement("a");
       cell.className = "strip-cell" + (item.id === detected ? " is-detected" : "");
       cell.href = item.id === "ios" && item.testflightUrl
@@ -771,20 +839,20 @@
       if (item.id === detected) {
         const badge = document.createElement("span");
         badge.className = "platform-badge";
-        badge.textContent = "当前设备";
+        badge.textContent = UI.thisDevice[lang];
         top.appendChild(badge);
       } else if (item.id === "ios" && !item.testflightUrl) {
         const badge = document.createElement("span");
         badge.className = "platform-badge platform-badge-neutral";
-        badge.textContent = "即将开放";
+        badge.textContent = UI.comingSoon[lang];
         top.appendChild(badge);
       }
 
       const meta = document.createElement("span");
       meta.className = "strip-meta";
       meta.textContent = item.id === "ios"
-        ? `${item.channel}，${item.dictLabel}`
-        : `${item.format}，${item.size}`;
+        ? `${item.channel}${sep}${item.dictLabel}`
+        : `${item.format}${sep}${item.size}`;
 
       cell.appendChild(top);
       cell.appendChild(meta);
@@ -801,13 +869,17 @@
     }
   }
 
+  let tfCloseBound = false;
+
   function hydrateDownloadMatrix(detected) {
     const grid = document.getElementById("platform-grid");
     if (!grid) return;
 
+    const lang = getLang();
     const ordered = [RELEASE.windows, RELEASE.macos, RELEASE.android, RELEASE.ios];
     grid.innerHTML = "";
-    for (const item of ordered) {
+    for (const rawItem of ordered) {
+      const item = getPlatformCopy(rawItem, lang);
       const cell = document.createElement("article");
       cell.className = "platform-cell" + (item.id === detected ? " is-detected" : "");
       cell.id = `card-${item.id}`;
@@ -824,12 +896,12 @@
       if (item.id === detected) {
         const badge = document.createElement("span");
         badge.className = "platform-badge";
-        badge.textContent = "当前设备";
+        badge.textContent = UI.thisDevice[lang];
         topBar.appendChild(badge);
       } else if (item.id === "ios" && !item.testflightUrl) {
         const badge = document.createElement("span");
         badge.className = "platform-badge platform-badge-neutral";
-        badge.textContent = "即将开放";
+        badge.textContent = UI.comingSoon[lang];
         topBar.appendChild(badge);
       }
 
@@ -851,7 +923,7 @@
       if (item.id === "ios") {
         const line = document.createElement("div");
         line.className = "meta-line";
-        line.innerHTML = `<span>分发渠道</span><strong>${item.channel}</strong>`;
+        line.innerHTML = `<span>${UI.distribution[lang]}</span><strong>${item.channel}</strong>`;
         bottom.appendChild(line);
 
         const actions = document.createElement("div");
@@ -863,13 +935,13 @@
           link.href = item.testflightUrl;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.textContent = "前往 TestFlight 安装";
+          link.textContent = UI.tfInstall[lang];
           actions.appendChild(link);
         } else {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn btn-secondary";
-          btn.textContent = "TestFlight 内测即将开放";
+          btn.textContent = UI.tfComingSoon[lang];
           btn.setAttribute("aria-controls", "ios-testflight-panel");
           btn.addEventListener("click", () => openTestFlightPanel(true));
           actions.appendChild(btn);
@@ -901,8 +973,8 @@
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "copy-btn";
-        copyBtn.textContent = "复制";
-        copyBtn.setAttribute("aria-label", `复制 ${item.name} 安装包 SHA-256 校验值`);
+        copyBtn.textContent = UI.copy[lang];
+        copyBtn.setAttribute("aria-label", UI.copyShaAria[lang](item.name));
         copyBtn.addEventListener("click", () => copyText(item.sha256, copyBtn));
 
         shaRow.appendChild(shaText);
@@ -916,11 +988,14 @@
       grid.appendChild(cell);
     }
 
-    const closeBtn = document.getElementById("btn-close-testflight");
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => {
-        document.getElementById("ios-testflight-panel").hidden = true;
-      });
+    if (!tfCloseBound) {
+      const closeBtn = document.getElementById("btn-close-testflight");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          document.getElementById("ios-testflight-panel").hidden = true;
+        });
+        tfCloseBound = true;
+      }
     }
   }
 
@@ -964,19 +1039,20 @@
     const scratchpadEl = document.getElementById("scratchpad-text");
     const backspaceBtn = document.getElementById("btn-backspace");
     const clearBtn = document.getElementById("btn-clear");
-    if (!input || !preeditEl || !listEl || !scratchpadEl) return;
+    if (!input || !preeditEl || !listEl || !scratchpadEl) return null;
 
     const modeButtons = Array.from(document.querySelectorAll(".mode-tab"));
     let committed = "";
     let currentCandidates = [];
     let selectedIndex = 0;
+    let activeState = DEMO_MODES.quanpin;
 
     function renderScratchpad() {
       scratchpadEl.innerHTML = "";
       if (!committed) {
         const ph = document.createElement("span");
         ph.className = "scratchpad-placeholder";
-        ph.textContent = "点击下方候选词或按 1–5 上屏体验";
+        ph.textContent = UI.scratchpadPlaceholder[getLang()];
         scratchpadEl.appendChild(ph);
       } else {
         scratchpadEl.textContent = committed;
@@ -999,8 +1075,10 @@
     }
 
     function renderState(state) {
-      preeditEl.textContent = state.preedit;
-      modeLabelEl.textContent = state.label;
+      activeState = state;
+      const lang = getLang();
+      preeditEl.textContent = state.preeditIsIdle ? UI.idlePreedit[lang] : state.preedit;
+      modeLabelEl.textContent = (state.modeKey && UI.modeLabels[state.modeKey] && UI.modeLabels[state.modeKey][lang]) || state.label;
       latencyEl.textContent = state.latency;
       currentCandidates = state.candidates || [];
       selectedIndex = 0;
@@ -1026,14 +1104,14 @@
         if (cand.badge) {
           const badge = document.createElement("span");
           badge.className = "candidate-badge";
-          badge.textContent = cand.badge;
+          badge.textContent = localizeBadge(cand.badge, lang);
           btn.appendChild(badge);
         }
 
         if (cand.note) {
           const note = document.createElement("span");
           note.className = "candidate-note";
-          note.textContent = cand.note;
+          note.textContent = localizeNote(cand.note, lang);
           btn.appendChild(note);
         }
 
@@ -1102,19 +1180,30 @@
       renderScratchpad();
     });
 
-    renderState(DEMO_MODES.quanpin);
+    renderScratchpad();
+    renderState(activeState);
+
+    return () => {
+      renderScratchpad();
+      renderState(activeState);
+    };
   }
 
   function initShuangpinSwitcher() {
     const tabsWrap = document.getElementById("shuangpin-tabs");
     const detailWrap = document.getElementById("shuangpin-detail");
-    if (!tabsWrap || !detailWrap) return;
+    if (!tabsWrap || !detailWrap) return null;
 
     const tabs = Array.from(tabsWrap.querySelectorAll("[data-scheme]"));
+    let currentKey = "xiaohe";
 
     function render(key) {
+      currentKey = key;
       const data = SHUANGPIN_SCHEMES[key];
       if (!data) return;
+      const lang = getLang();
+      const loc = lang === "en" && UI.schemesEn[key] ? UI.schemesEn[key] : data;
+
       tabs.forEach((t) => {
         const active = t.dataset.scheme === key;
         t.classList.toggle("is-active", active);
@@ -1124,28 +1213,29 @@
       const rowsHtml = data.samples
         .map(
           ([finals, keys]) =>
-            `<div class="scheme-map-item"><span class="scheme-finals mono">${finals}</span><span class="scheme-keys mono">${keys}</span></div>`
+            `<div class="scheme-map-item"><span class="scheme-finals mono">${finals}</span><span class="scheme-keys mono">${lang === "en" ? keys.replace(/ 或 /g, " / ") : keys}</span></div>`
         )
         .join("");
 
       detailWrap.innerHTML = `
         <div class="scheme-meta-top">
           <div>
-            <h3 class="scheme-title">${data.name}</h3>
-            <p class="scheme-summary">${data.summary}</p>
+            <h3 class="scheme-title">${loc.name}</h3>
+            <p class="scheme-summary">${loc.summary}</p>
           </div>
           <code class="scheme-demo mono">${data.demo}</code>
         </div>
         <div class="scheme-rules">
-          <div><span class="rule-label">声母映射</span><span class="mono">${data.initials}</span></div>
-          <div><span class="rule-label">零声母规则</span><span>${data.zeroRule}</span></div>
+          <div><span class="rule-label">${UI.schemeRuleLabels.initials[lang]}</span><span class="mono">${loc.initials}</span></div>
+          <div><span class="rule-label">${UI.schemeRuleLabels.zeroRule[lang]}</span><span>${loc.zeroRule}</span></div>
         </div>
         <div class="scheme-map-grid">${rowsHtml}</div>
       `;
     }
 
     tabs.forEach((t) => t.addEventListener("click", () => render(t.dataset.scheme)));
-    render("xiaohe");
+    render(currentKey);
+    return () => render(currentKey);
   }
 
   function initSkinPreview() {
@@ -1155,12 +1245,61 @@
     const nameEl = document.getElementById("skin-preview-name");
     const subEl = document.getElementById("skin-preview-sub");
     const themeBtns = Array.from(document.querySelectorAll("[data-skin-theme]"));
-    if (!grid || !canvas || !bar) return;
+    if (!grid || !canvas || !bar) return null;
 
     let currentSkin = DESKTOP_SKINS[0];
     let currentTheme = "light";
 
+    function getSkinCopy(skin, lang) {
+      if (lang === "en" && UI.skinsEn[skin.id]) {
+        return UI.skinsEn[skin.id];
+      }
+      return { name: skin.name, sub: skin.sub };
+    }
+
+    function buildSkinGrid() {
+      const lang = getLang();
+      grid.innerHTML = "";
+      for (const skin of DESKTOP_SKINS) {
+        const copy = getSkinCopy(skin, lang);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "skin-card";
+        btn.dataset.skinId = skin.id;
+
+        const swatch = document.createElement("span");
+        swatch.className = "skin-swatch";
+        const halfL = document.createElement("span");
+        halfL.style.background = `linear-gradient(135deg, ${skin.light.surface} 55%, ${skin.light.accent} 55%)`;
+        const halfD = document.createElement("span");
+        halfD.style.background = `linear-gradient(135deg, ${skin.dark.surface} 55%, ${skin.dark.accent} 55%)`;
+        swatch.appendChild(halfL);
+        swatch.appendChild(halfD);
+
+        const textWrap = document.createElement("span");
+        textWrap.className = "skin-card-text";
+        const n = document.createElement("span");
+        n.className = "skin-card-name";
+        n.textContent = copy.name;
+        const s = document.createElement("span");
+        s.className = "skin-card-sub";
+        s.textContent = copy.sub;
+        textWrap.appendChild(n);
+        textWrap.appendChild(s);
+
+        btn.appendChild(swatch);
+        btn.appendChild(textWrap);
+        btn.addEventListener("click", () => {
+          currentSkin = skin;
+          applyPreview();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
     function applyPreview() {
+      const lang = getLang();
+      const copy = getSkinCopy(currentSkin, lang);
       const t = currentSkin[currentTheme];
       canvas.style.backgroundColor = t.canvas;
       bar.style.backgroundColor = t.surface;
@@ -1193,8 +1332,8 @@
         bar.appendChild(el);
       }
 
-      if (nameEl) nameEl.textContent = currentSkin.name;
-      if (subEl) subEl.textContent = currentSkin.sub;
+      if (nameEl) nameEl.textContent = copy.name;
+      if (subEl) subEl.textContent = copy.sub;
 
       grid.querySelectorAll(".skin-card").forEach((card) => {
         const active = card.dataset.skinId === currentSkin.id;
@@ -1209,42 +1348,6 @@
       });
     }
 
-    grid.innerHTML = "";
-    for (const skin of DESKTOP_SKINS) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "skin-card";
-      btn.dataset.skinId = skin.id;
-
-      const swatch = document.createElement("span");
-      swatch.className = "skin-swatch";
-      const halfL = document.createElement("span");
-      halfL.style.background = `linear-gradient(135deg, ${skin.light.surface} 55%, ${skin.light.accent} 55%)`;
-      const halfD = document.createElement("span");
-      halfD.style.background = `linear-gradient(135deg, ${skin.dark.surface} 55%, ${skin.dark.accent} 55%)`;
-      swatch.appendChild(halfL);
-      swatch.appendChild(halfD);
-
-      const textWrap = document.createElement("span");
-      textWrap.className = "skin-card-text";
-      const n = document.createElement("span");
-      n.className = "skin-card-name";
-      n.textContent = skin.name;
-      const s = document.createElement("span");
-      s.className = "skin-card-sub";
-      s.textContent = skin.sub;
-      textWrap.appendChild(n);
-      textWrap.appendChild(s);
-
-      btn.appendChild(swatch);
-      btn.appendChild(textWrap);
-      btn.addEventListener("click", () => {
-        currentSkin = skin;
-        applyPreview();
-      });
-      grid.appendChild(btn);
-    }
-
     themeBtns.forEach((b) => {
       b.addEventListener("click", () => {
         currentTheme = b.dataset.skinTheme;
@@ -1252,7 +1355,13 @@
       });
     });
 
+    buildSkinGrid();
     applyPreview();
+
+    return () => {
+      buildSkinGrid();
+      applyPreview();
+    };
   }
 
   const detected = detectPlatform();
@@ -1261,7 +1370,16 @@
   hydrateHomeStrip(detected);
   hydrateDownloadMatrix(detected);
   initInstallTabs(detected);
-  initPlayground();
-  initShuangpinSwitcher();
-  initSkinPreview();
+  const refreshPlayground = initPlayground();
+  const refreshShuangpin = initShuangpinSwitcher();
+  const refreshSkinPreview = initSkinPreview();
+
+  I18N.onChange(() => {
+    hydrateHeroCta(detected);
+    hydrateHomeStrip(detected);
+    hydrateDownloadMatrix(detected);
+    if (refreshPlayground) refreshPlayground();
+    if (refreshShuangpin) refreshShuangpin();
+    if (refreshSkinPreview) refreshSkinPreview();
+  });
 })();

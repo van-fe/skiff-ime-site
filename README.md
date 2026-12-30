@@ -16,10 +16,15 @@
 | `privacy.html` | 隐私政策：四端数据处理、权限用途、用户控制与英文摘要（供 iOS TestFlight 提审） |
 | `changelog.html` | 更新日志：各版本发布记录 |
 | `release-config.js` | 全站共享的版本号、安装包直链、大小、SHA-256 与 iOS TestFlight 链接 |
+| `i18n.js` | 中英文国际化词典、浏览器语言自动识别、手动切换持久化与 `?lang=` 参数支持 |
 | `site.js` | 共享交互逻辑（平台识别、候选栏演示、双拼切换、皮肤预览、校验值复制） |
 | `styles.css` | 统一视觉样式与响应式布局 |
 | `assets/` | 应用图标与站点 Favicon |
 | `scripts/publish-release.sh` | 从 `.release-staging/` 发布或更新 GitHub Release |
+
+## 中英文切换
+
+站点默认按浏览器偏好语言（`navigator.languages`）自动切换中文或英文（非中文/英文浏览器默认显示英文）。访问者也可通过页面顶部右上角的 **中文 / EN** 按钮手动切换（选择保存在 `localStorage`），或在 URL 后附加 `?lang=en` / `?lang=zh` 强制预览指定语言。
 
 ## 开放 iOS TestFlight 链接
 

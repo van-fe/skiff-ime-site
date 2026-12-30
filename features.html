@@ -10,22 +10,26 @@
   <link rel="apple-touch-icon" href="assets/skiff-icon-512.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="features">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="轻舟输入法首页">
+      <a class="brand" href="index.html" data-i18n-attr="aria-label:common.brandHomeLabel" aria-label="轻舟输入法首页">
         <img class="brand-icon" src="assets/skiff-icon-512.png" alt="" width="34" height="34">
         <span class="brand-text">
-          <span class="brand-name">轻舟输入法</span>
-          <span class="brand-sub">SkiffIME</span>
+          <span class="brand-name" data-i18n="common.brandName">轻舟输入法</span>
+          <span class="brand-sub" data-i18n="common.brandSub">SkiffIME</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="index.html">首页</a>
-        <a href="download.html">下载</a>
-        <a href="features.html" aria-current="page">功能</a>
-        <a href="faq.html">隐私与问答</a>
-        <a href="changelog.html">更新日志</a>
+      <nav class="site-nav" data-i18n-attr="aria-label:common.navLabel" aria-label="主导航">
+        <a href="index.html" data-i18n="common.nav.home">首页</a>
+        <a href="download.html" data-i18n="common.nav.download">下载</a>
+        <a href="features.html" aria-current="page" data-i18n="common.nav.features">功能</a>
+        <a href="faq.html" data-i18n="common.nav.faq">隐私与问答</a>
+        <a href="changelog.html" data-i18n="common.nav.changelog">更新日志</a>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:common.langSwitchLabel" aria-label="切换语言">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -33,14 +37,14 @@
   <main>
     <section class="page-head">
       <div class="container">
-        <h1 class="page-title">功能与输入技巧</h1>
-        <p class="page-desc">基于统一的 Rust 解码核心，全平台共享相同的输入规则、拼写 Plus 与专业词库。</p>
+        <h1 class="page-title" data-i18n="features.head.title">功能与输入技巧</h1>
+        <p class="page-desc" data-i18n="features.head.desc">基于统一的 Rust 解码核心，全平台共享相同的输入规则、拼写 Plus 与专业词库。</p>
         <div class="jump-links">
-          <a href="#modes">输入模式</a>
-          <a href="#shuangpin">双拼方案</a>
-          <a href="#spelling-plus">拼写 Plus</a>
-          <a href="#skins">双模式皮肤</a>
-          <a href="#on-device">端侧智能与同步</a>
+          <a href="#modes" data-i18n="features.jump.modes">输入模式</a>
+          <a href="#shuangpin" data-i18n="features.jump.shuangpin">双拼方案</a>
+          <a href="#spelling-plus" data-i18n="features.jump.spellingPlus">拼写 Plus</a>
+          <a href="#skins" data-i18n="features.jump.skins">双模式皮肤</a>
+          <a href="#on-device" data-i18n="features.jump.onDevice">端侧智能与同步</a>
         </div>
       </div>
     </section>
@@ -49,24 +53,24 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>输入模式一览</h2>
-            <p>所有解码逻辑均在 <code class="inline-code mono">crates/ime-core</code> 内完成，避免各端行为不一致。</p>
+            <h2 data-i18n="features.modes.title">输入模式一览</h2>
+            <p data-i18n-html="features.modes.desc">所有解码逻辑均在 <code class="inline-code mono">crates/ime-core</code> 内完成，避免各端行为不一致。</p>
           </div>
         </div>
         <dl class="feature-rows">
           <div class="feature-row">
-            <dt>全拼与声母简拼</dt>
-            <dd>基于 DAG + Viterbi 整句解码与光标内嵌编辑，支持全拼与声母简拼（如 <code class="mono">qzsr</code>）混合输入，同时提供 26 键邻键纠错与渐进上屏。</dd>
+            <dt data-i18n="features.modes.r1.dt">全拼与声母简拼</dt>
+            <dd data-i18n-html="features.modes.r1.dd">基于 DAG + Viterbi 整句解码与光标内嵌编辑，支持全拼与声母简拼（如 <code class="mono">qzsr</code>）混合输入，同时提供 26 键邻键纠错与渐进上屏。</dd>
           </div>
           <div class="feature-row">
-            <dt>T9 九宫格</dt>
-            <dd>移动端内置完整 9 键拼音与简拼索引，支持整句消歧、词性校准及带单音节保护的英文前缀补全。</dd>
+            <dt data-i18n="features.modes.r2.dt">T9 九宫格</dt>
+            <dd data-i18n="features.modes.r2.dd">移动端内置完整 9 键拼音与简拼索引，支持整句消歧、词性校准及带单音节保护的英文前缀补全。</dd>
           </div>
           <div class="feature-row">
-            <dt>18 项模糊音</dt>
+            <dt data-i18n="features.modes.r3.dt">18 项模糊音</dt>
             <dd>
-              按需独立开启声母与韵母模糊音，兼容南北方口音习惯：
-              <div class="chip-list" aria-label="支持的模糊音列表">
+              <span data-i18n="features.modes.r3.lead">按需独立开启声母与韵母模糊音，兼容南北方口音习惯：</span>
+              <div class="chip-list" data-i18n-attr="aria-label:features.modes.r3.chipLabel" aria-label="支持的模糊音列表">
                 <span class="fuzzy-chip mono">z = zh</span>
                 <span class="fuzzy-chip mono">c = ch</span>
                 <span class="fuzzy-chip mono">s = sh</span>
@@ -89,16 +93,16 @@
             </dd>
           </div>
           <div class="feature-row">
-            <dt>U 模式拆字与五笔画</dt>
-            <dd>仅在全拼模式下启用（双拼方案中 <code class="mono">u</code> 为真实声母/韵母键）。输入 <code class="mono">uhuohuo</code> 得「炎」，<code class="mono">umumumu</code> 得「森」，<code class="mono">ujinjinjin</code> 得「鑫」；也可使用 <code class="mono">h/s/p/n/z</code> 五笔画反查生僻字。</dd>
+            <dt data-i18n="features.modes.r4.dt">U 模式拆字与五笔画</dt>
+            <dd data-i18n-html="features.modes.r4.dd">仅在全拼模式下启用（双拼方案中 <code class="mono">u</code> 为真实声母/韵母键）。输入 <code class="mono">uhuohuo</code> 得「炎」，<code class="mono">umumumu</code> 得「森」，<code class="mono">ujinjinjin</code> 得「鑫」；也可使用 <code class="mono">h/s/p/n/z</code> 五笔画反查生僻字。</dd>
           </div>
           <div class="feature-row">
-            <dt>繁简转换与中英混输</dt>
-            <dd>实时繁体中文输出，支持中英文交错混输、双向自动空格、英文 Shift 大写保留以及常用数混词条。</dd>
+            <dt data-i18n="features.modes.r5.dt">繁简转换与中英混输</dt>
+            <dd data-i18n="features.modes.r5.dd">实时繁体中文输出，支持中英文交错混输、双向自动空格、英文 Shift 大写保留以及常用数混词条。</dd>
           </div>
           <div class="feature-row">
-            <dt>8 大专业领域词库</dt>
-            <dd>可按需开关临床诊疗、软件开发与大模型、证券金融与审计、民商刑法、高等数理与生化、结构施工与工程规范、历史哲学与社科、竞技赛事与游戏 8 个专业词库包。</dd>
+            <dt data-i18n="features.modes.r6.dt">8 大专业领域词库</dt>
+            <dd data-i18n="features.modes.r6.dd">可按需开关临床诊疗、软件开发与大模型、证券金融与审计、民商刑法、高等数理与生化、结构施工与工程规范、历史哲学与社科、竞技赛事与游戏 8 个专业词库包。</dd>
           </div>
         </dl>
       </div>
@@ -108,19 +112,19 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>7 套双拼方案速查</h2>
-            <p>键位定义直接对应引擎 <code class="inline-code mono">crates/ime-core/src/pinyin.rs</code> 中的实现。</p>
+            <h2 data-i18n="features.sp.title">7 套双拼方案速查</h2>
+            <p data-i18n-html="features.sp.desc">键位定义直接对应引擎 <code class="inline-code mono">crates/ime-core/src/pinyin.rs</code> 中的实现。</p>
           </div>
         </div>
         <div class="scheme-shell">
-          <div id="shuangpin-tabs" class="install-tabs" role="tablist" aria-label="双拼方案切换">
-            <button type="button" class="install-tab is-active" role="tab" aria-selected="true" data-scheme="xiaohe">小鹤双拼</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="ziranma">自然码</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="microsoft">微软双拼</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="sougou">搜狗双拼</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="zhinengabc">智能 ABC</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="pinyinjiajia">拼音加加</button>
-            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="ziguang">紫光双拼</button>
+          <div id="shuangpin-tabs" class="install-tabs" role="tablist" data-i18n-attr="aria-label:features.sp.tablistLabel" aria-label="双拼方案切换">
+            <button type="button" class="install-tab is-active" role="tab" aria-selected="true" data-scheme="xiaohe" data-i18n="features.sp.tab.xiaohe">小鹤双拼</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="ziranma" data-i18n="features.sp.tab.ziranma">自然码</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="microsoft" data-i18n="features.sp.tab.microsoft">微软双拼</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="sougou" data-i18n="features.sp.tab.sougou">搜狗双拼</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="zhinengabc" data-i18n="features.sp.tab.zhinengabc">智能 ABC</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="pinyinjiajia" data-i18n="features.sp.tab.pinyinjiajia">拼音加加</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-scheme="ziguang" data-i18n="features.sp.tab.ziguang">紫光双拼</button>
           </div>
           <div id="shuangpin-detail" class="scheme-detail"></div>
         </div>
@@ -131,56 +135,56 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>拼写 Plus 语法速查</h2>
-            <p>无需切换应用，在输入框内直接完成计算、换算、日期时间和符号配对。</p>
+            <h2 data-i18n="features.plus.title">拼写 Plus 语法速查</h2>
+            <p data-i18n="features.plus.desc">无需切换应用，在输入框内直接完成计算、换算、日期时间和符号配对。</p>
           </div>
         </div>
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
               <tr>
-                <th>能力</th>
-                <th>输入示例</th>
-                <th>候选输出示例</th>
-                <th>说明</th>
+                <th data-i18n="features.plus.th.cap">能力</th>
+                <th data-i18n="features.plus.th.in">输入示例</th>
+                <th data-i18n="features.plus.th.out">候选输出示例</th>
+                <th data-i18n="features.plus.th.note">说明</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>行内计算</td>
-                <td><code class="mono">=128*3.5</code> 或 <code class="mono">125+375=</code></td>
-                <td><code class="mono">448</code>、<code class="mono">128×3.5=448</code>、肆佰肆拾捌元整</td>
-                <td>支持加减乘除、括号、乘方与取模，自动附带人民币大写</td>
+                <td data-i18n="features.plus.r1.c">行内计算</td>
+                <td data-i18n-html="features.plus.r1.i"><code class="mono">=128*3.5</code> 或 <code class="mono">125+375=</code></td>
+                <td data-i18n-html="features.plus.r1.o"><code class="mono">448</code>、<code class="mono">128×3.5=448</code>、肆佰肆拾捌元整</td>
+                <td data-i18n="features.plus.r1.n">支持加减乘除、括号、乘方与取模，自动附带人民币大写</td>
               </tr>
               <tr>
-                <td>汇率换算</td>
-                <td><code class="mono">=100usd</code>、<code class="mono">=500cny</code></td>
-                <td><code class="mono">¥724.50</code>、<code class="mono">$69.01</code></td>
-                <td>支持 <code class="mono">usd</code>、<code class="mono">cny/rmb</code>、<code class="mono">eur</code>、<code class="mono">jpy</code>、<code class="mono">hkd</code></td>
+                <td data-i18n="features.plus.r2.c">汇率换算</td>
+                <td data-i18n-html="features.plus.r2.i"><code class="mono">=100usd</code>、<code class="mono">=500cny</code></td>
+                <td data-i18n-html="features.plus.r2.o"><code class="mono">¥724.50</code>、<code class="mono">$69.01</code></td>
+                <td data-i18n-html="features.plus.r2.n">支持 <code class="mono">usd</code>、<code class="mono">cny/rmb</code>、<code class="mono">eur</code>、<code class="mono">jpy</code>、<code class="mono">hkd</code></td>
               </tr>
               <tr>
-                <td>重量与长度</td>
-                <td><code class="mono">=68kg</code>、<code class="mono">=180cm</code>、<code class="mono">=10km</code></td>
-                <td><code class="mono">136斤</code>、<code class="mono">1.8 m</code>、<code class="mono">6.21 mi</code></td>
-                <td>支持 <code class="mono">kg</code> / <code class="mono">lb</code>、<code class="mono">cm</code>、<code class="mono">km</code> / <code class="mono">mi</code></td>
+                <td data-i18n="features.plus.r3.c">重量与长度</td>
+                <td data-i18n-html="features.plus.r3.i"><code class="mono">=68kg</code>、<code class="mono">=180cm</code>、<code class="mono">=10km</code></td>
+                <td data-i18n-html="features.plus.r3.o"><code class="mono">136斤</code>、<code class="mono">1.8 m</code>、<code class="mono">6.21 mi</code></td>
+                <td data-i18n-html="features.plus.r3.n">支持 <code class="mono">kg</code> / <code class="mono">lb</code>、<code class="mono">cm</code>、<code class="mono">km</code> / <code class="mono">mi</code></td>
               </tr>
               <tr>
-                <td>温度与存储</td>
-                <td><code class="mono">=37.5c</code>、<code class="mono">=2048mb</code></td>
-                <td><code class="mono">99.5 °F</code>、<code class="mono">2 GB</code></td>
-                <td>支持 <code class="mono">c</code> / <code class="mono">f</code> 与 <code class="mono">mb</code> / <code class="mono">gb</code></td>
+                <td data-i18n="features.plus.r4.c">温度与存储</td>
+                <td data-i18n-html="features.plus.r4.i"><code class="mono">=37.5c</code>、<code class="mono">=2048mb</code></td>
+                <td data-i18n-html="features.plus.r4.o"><code class="mono">99.5 °F</code>、<code class="mono">2 GB</code></td>
+                <td data-i18n-html="features.plus.r4.n">支持 <code class="mono">c</code> / <code class="mono">f</code> 与 <code class="mono">mb</code> / <code class="mono">gb</code></td>
               </tr>
               <tr>
-                <td>日期与时间</td>
-                <td><code class="mono">rq</code>、<code class="mono">jintian</code>、<code class="mono">mingtian</code>、<code class="mono">sj</code></td>
-                <td><code class="mono">2026-12-30</code>、2026年12月30日、<code class="mono">12:48</code></td>
-                <td>提供短横线、斜杠、中文日期与完整时间戳</td>
+                <td data-i18n="features.plus.r5.c">日期与时间</td>
+                <td data-i18n-html="features.plus.r5.i"><code class="mono">rq</code>、<code class="mono">jintian</code>、<code class="mono">mingtian</code>、<code class="mono">sj</code></td>
+                <td data-i18n-html="features.plus.r5.o"><code class="mono">2026-12-30</code>、2026年12月30日、<code class="mono">12:48</code></td>
+                <td data-i18n="features.plus.r5.n">提供短横线、斜杠、中文日期与完整时间戳</td>
               </tr>
               <tr>
-                <td>Emoji 与配对标点</td>
-                <td><code class="mono">kaixin</code>、输入成对括号引号</td>
-                <td>😊 与光标居中回退</td>
-                <td>内置 Emoji / 颜文字联想，桌面端支持跨应用成对符号光标居中</td>
+                <td data-i18n="features.plus.r6.c">Emoji 与配对标点</td>
+                <td data-i18n-html="features.plus.r6.i"><code class="mono">kaixin</code>、输入成对括号引号</td>
+                <td data-i18n="features.plus.r6.o">😊 与光标居中回退</td>
+                <td data-i18n="features.plus.r6.n">内置 Emoji / 颜文字联想，桌面端支持跨应用成对符号光标居中</td>
               </tr>
             </tbody>
           </table>
@@ -192,8 +196,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>10 套双模式桌面皮肤</h2>
-            <p>macOS 与 Windows 共享同一套 10 款双模式候选窗配色，可随系统深浅外观自动切换。</p>
+            <h2 data-i18n="features.skins.title">10 套双模式桌面皮肤</h2>
+            <p data-i18n="features.skins.desc">macOS 与 Windows 共享同一套 10 款双模式候选窗配色，可随系统深浅外观自动切换。</p>
           </div>
         </div>
         <div class="skin-stage">
@@ -202,16 +206,16 @@
               <span id="skin-preview-name" class="skin-active-name">原生琉璃</span>
               <span id="skin-preview-sub" class="skin-active-sub">液态玻璃，翡翠强调</span>
             </div>
-            <div class="theme-toggle" role="group" aria-label="预览浅色或深色外观">
-              <button type="button" class="is-active" data-skin-theme="light" aria-pressed="true">浅色</button>
-              <button type="button" data-skin-theme="dark" aria-pressed="false">深色</button>
+            <div class="theme-toggle" role="group" data-i18n-attr="aria-label:features.skins.themeGroupLabel" aria-label="预览浅色或深色外观">
+              <button type="button" class="is-active" data-skin-theme="light" aria-pressed="true" data-i18n="features.skins.light">浅色</button>
+              <button type="button" data-skin-theme="dark" aria-pressed="false" data-i18n="features.skins.dark">深色</button>
             </div>
           </div>
           <div id="skin-preview-canvas" class="skin-preview-canvas">
             <span class="skin-preview-preedit mono">qing'zhou'shu'ru'fa</span>
             <div id="skin-preview-bar" class="skin-preview-bar"></div>
           </div>
-          <div id="skin-grid" class="skin-grid" aria-label="选择皮肤预览"></div>
+          <div id="skin-grid" class="skin-grid" data-i18n-attr="aria-label:features.skins.gridLabel" aria-label="选择皮肤预览"></div>
         </div>
       </div>
     </section>
@@ -220,26 +224,26 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>端侧智能与跨设备同步</h2>
-            <p>在保证低延迟与隐私安全的前提下，将语言模型重排、手写、语音和同步留在本地网络。</p>
+            <h2 data-i18n="features.ondevice.title">端侧智能与跨设备同步</h2>
+            <p data-i18n="features.ondevice.desc">在保证低延迟与隐私安全的前提下，将语言模型重排、手写、语音和同步留在本地网络。</p>
           </div>
         </div>
         <dl class="feature-rows">
           <div class="feature-row">
-            <dt>端侧离线神经重排</dt>
-            <dd>通过纯 Rust 推理 crate <code class="mono">ime-neural</code> 加载随包分发的离线模型，对长句候选和易混词进行本地重排，不依赖云端请求。</dd>
+            <dt data-i18n="features.ondevice.r1.dt">端侧离线神经重排</dt>
+            <dd data-i18n-html="features.ondevice.r1.dd">通过纯 Rust 推理 crate <code class="mono">ime-neural</code> 加载随包分发的离线模型，对长句候选和易混词进行本地重排，不依赖云端请求。</dd>
           </div>
           <div class="feature-row">
-            <dt>离线手写识别</dt>
-            <dd>基于 <code class="mono">jade_handwriting.jhw</code> 手写模型，支持叠写与多字连写切分，遇到不认识的生僻字可直接手写输入。</dd>
+            <dt data-i18n="features.ondevice.r2.dt">离线手写识别</dt>
+            <dd data-i18n-html="features.ondevice.r2.dd">基于 <code class="mono">jade_handwriting.jhw</code> 手写模型，支持叠写与多字连写切分，遇到不认识的生僻字可直接手写输入。</dd>
           </div>
           <div class="feature-row">
-            <dt>Android 离线语音输入</dt>
-            <dd>集成 <code class="mono">sherpa-onnx</code>（SenseVoice-Small int8 + Silero VAD）推理库，模型不打进安装包，可在设置中按需一键下载或本地导入，录音不离开手机。</dd>
+            <dt data-i18n="features.ondevice.r3.dt">Android 离线语音输入</dt>
+            <dd data-i18n-html="features.ondevice.r3.dd">集成 <code class="mono">sherpa-onnx</code>（SenseVoice-Small int8 + Silero VAD）推理库，模型不打进安装包，可在设置中按需一键下载或本地导入，录音不离开手机。</dd>
           </div>
           <div class="feature-row">
-            <dt>局域网加密同步</dt>
-            <dd>支持局域网自动发现与双向 TCP 同步常用语、用户词库与配置；用户训练数据、自学习模型与换机迁移包采用 ChaCha20-Poly1305 加密。</dd>
+            <dt data-i18n="features.ondevice.r4.dt">局域网加密同步</dt>
+            <dd data-i18n="features.ondevice.r4.dd">支持局域网自动发现与双向 TCP 同步常用语、用户词库与配置；用户训练数据、自学习模型与换机迁移包采用 ChaCha20-Poly1305 加密。</dd>
           </div>
         </dl>
       </div>
@@ -249,25 +253,26 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="footer-brand">轻舟输入法 SkiffIME</span>
+        <span class="footer-brand" data-i18n="common.footer.brand">轻舟输入法 SkiffIME</span>
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>v0.1.0</span>
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>MIT License</span>
       </div>
       <div class="footer-links">
-        <a href="download.html">下载</a>
-        <a href="features.html">功能</a>
-        <a href="faq.html">隐私与问答</a>
-        <a href="privacy.html">隐私政策</a>
-        <a href="changelog.html">更新日志</a>
+        <a href="download.html" data-i18n="common.footer.download">下载</a>
+        <a href="features.html" data-i18n="common.footer.features">功能</a>
+        <a href="faq.html" data-i18n="common.footer.faq">隐私与问答</a>
+        <a href="privacy.html" data-i18n="common.footer.privacy">隐私政策</a>
+        <a href="changelog.html" data-i18n="common.footer.changelog">更新日志</a>
         <a href="https://github.com/van-fe/skiff-ime-site/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-        <a href="https://github.com/van-fe/skiff-ime-site" target="_blank" rel="noopener noreferrer">页面仓库</a>
+        <a href="https://github.com/van-fe/skiff-ime-site" target="_blank" rel="noopener noreferrer" data-i18n="common.footer.repo">页面仓库</a>
       </div>
     </div>
   </footer>
 
   <script src="release-config.js"></script>
+  <script src="i18n.js"></script>
   <script src="site.js"></script>
 </body>
 </html>
