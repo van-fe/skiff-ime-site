@@ -1,6 +1,6 @@
-# 轻舟输入法 (SkiffIME) 官方下载页
+# 轻舟输入法 (SkiffIME) 官网与下载中心
 
-本仓库托管轻舟输入法（SkiffIME）的介绍页与全平台下载入口，通过 GitHub Pages 发布，安装包通过 GitHub Releases 分发。
+本仓库托管轻舟输入法（SkiffIME）的多页官网，通过 GitHub Pages 发布，安装包通过 GitHub Releases 分发。
 
 - 在线地址：`https://van-fe.github.io/skiff-ime-site/`
 - Releases：`https://github.com/van-fe/skiff-ime-site/releases`
@@ -9,15 +9,20 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| `index.html` | 页面结构 |
-| `styles.css` | 视觉样式与响应式布局 |
-| `app.js` | 版本配置（`RELEASE_CONFIG`）、实时候选栏体验器与交互逻辑 |
+| `index.html` | 首页：主视觉、实时候选栏体验器、四端概览与核心能力 |
+| `download.html` | 下载中心：四端直链、规格对比、SHA-256 校验与安装/升级/卸载指引 |
+| `features.html` | 功能与技巧：输入模式、7 套双拼方案速查、拼写 Plus、10 套双模式皮肤预览 |
+| `faq.html` | 隐私与常见问题：离线安全说明、权限与故障排查 |
+| `changelog.html` | 更新日志：各版本发布记录 |
+| `release-config.js` | 全站共享的版本号、安装包直链、大小、SHA-256 与 iOS TestFlight 链接 |
+| `site.js` | 共享交互逻辑（平台识别、候选栏演示、双拼切换、皮肤预览、校验值复制） |
+| `styles.css` | 统一视觉样式与响应式布局 |
 | `assets/` | 应用图标与站点 Favicon |
 | `scripts/publish-release.sh` | 从 `.release-staging/` 发布或更新 GitHub Release |
 
 ## 开放 iOS TestFlight 链接
 
-打开 [app.js](app.js)，在 `RELEASE_CONFIG.ios.testflightUrl` 中填入苹果 TestFlight 公开邀请链接（`https://testflight.apple.com/join/...`），提交并推送到 `main`。页面会自动将 iOS 按钮切换为跳转 TestFlight 的直达链接。
+打开 [release-config.js](release-config.js)，在 `ios.testflightUrl` 中填入苹果 TestFlight 公开邀请链接（`https://testflight.apple.com/join/...`），提交并推送到 `main`。首页与下载中心会自动切换为直达安装按钮。
 
 ## 发布新版本安装包
 
@@ -31,4 +36,4 @@
    ./scripts/publish-release.sh v0.1.0
    ```
 
-3. 同步更新 `app.js` 中的版本号、文件大小与 SHA-256 校验值，提交并推送到 `main`。
+3. 同步更新 [release-config.js](release-config.js) 中的版本号、文件大小与 SHA-256 校验值，并在 [changelog.html](changelog.html) 补充本版说明，提交推送到 `main`。
