@@ -40,7 +40,7 @@
         <div class="page-head-row">
           <div>
             <h1 class="page-title" data-i18n="changelog.head.title">更新日志</h1>
-            <p class="page-desc" data-i18n="changelog.head.desc">记录轻舟输入法各正式版本的引擎改进、词库更新与客户端打包变化。</p>
+            <p class="page-desc" data-i18n="changelog.head.desc">记录轻舟输入法各正式版本的功能更新、体验改进与各端发布动态。</p>
           </div>
           <a class="btn btn-secondary" href="https://github.com/van-fe/skiff-ime-site/releases" target="_blank" rel="noopener noreferrer" data-i18n="changelog.head.releaseBtn">查看 GitHub Releases</a>
         </div>
@@ -57,39 +57,39 @@
           </div>
           <div class="release-groups">
             <div class="release-group">
-              <h3 data-i18n="changelog.v010.g1.h">核心引擎与词库</h3>
+              <h3 data-i18n="changelog.v010.g1.h">核心体验与词库</h3>
               <ul>
-                <li data-i18n-html="changelog.v010.g1.l1">基于零外部依赖的纯安全 Rust 核心（<code class="mono">crates/ime-core</code>）与 JBDC v4 零拷贝 <code class="mono">mmap</code> 词库，四端统一内置 190 万全量词条（1,905,374）。</li>
+                <li data-i18n="changelog.v010.g1.l1">四端统一内置 190 万全量离线词库，断网也能流畅输入。</li>
                 <li data-i18n="changelog.v010.g1.l2">完整支持全拼、简拼、7 种双拼、T9 九宫格、18 项模糊音、繁简转换、U 模式拆字与五笔画、拼写 Plus、中英交错混输与双向自动空格。</li>
-                <li data-i18n="changelog.v010.g1.l3">扩展 2+2 及 3/5 字复合词权重校准与 T9 整句消歧，补充英文 Shift 大写保留与 6.5k 英文词库。</li>
-                <li data-i18n="changelog.v010.g1.l4">用户训练数据、自学习模型与换机迁移包启用 ChaCha20-Poly1305 AEAD 加密；重做局域网跨设备发现与双向 TCP 同步。</li>
+                <li data-i18n="changelog.v010.g1.l3">优化复合词推荐、T9 整句准确度与英文 Shift 大写保留体验。</li>
+                <li data-i18n="changelog.v010.g1.l4">本地学习记录与换机迁移包启用加密保护，局域网跨设备同步体验更顺畅。</li>
               </ul>
             </div>
 
             <div class="release-group">
               <h3>Windows</h3>
               <ul>
-                <li data-i18n-html="changelog.v010.g2.l1">发布单文件原生图形安装程序 <code class="mono">SkiffIME-Windows-Setup.exe</code>（117 MB，零外部运行库依赖，支持 PKG1/PKG2 分块解压与 CRC32 校验）。</li>
+                <li data-i18n-html="changelog.v010.g2.l1">发布单文件图形安装程序 <code class="mono">SkiffIME-Windows-Setup.exe</code>（117 MB，无需额外运行库）。</li>
                 <li data-i18n="changelog.v010.g2.l2">支持一键安装、自动识别旧版覆盖升级、开始菜单快捷方式以及系统「已安装的应用」卸载。</li>
-                <li data-i18n="changelog.v010.g2.l3">同步 10 套双模式候选窗皮肤、端侧异步神经网络重排与手写模型；修复剪贴板预览文字溢出与 ARM64 TSF 回退。</li>
+                <li data-i18n="changelog.v010.g2.l3">上线 10 套双模式候选窗皮肤、端侧离线智能联想与手写识别，修复剪贴板预览文字溢出。</li>
               </ul>
             </div>
 
             <div class="release-group">
               <h3>macOS</h3>
               <ul>
-                <li data-i18n-html="changelog.v010.g3.l1">发布 Universal（<code class="mono">arm64 + x86_64</code>）安装包 <code class="mono">SkiffIME-macOS.dmg</code>（117 MB），已通过 Developer ID Application 签名、Apple 公证与票据装订。</li>
-                <li data-i18n="changelog.v010.g3.l2">内含原生 AppKit 图形安装器「安装轻舟输入法.app」，支持一键安装、保留词库升级、卸载以及系统输入法注册清理。</li>
-                <li data-i18n="changelog.v010.g3.l3">上线全部 10 套双模式皮肤，优化热路径 TCC / IMK IPC 调用与候选响应延迟。</li>
+                <li data-i18n-html="changelog.v010.g3.l1">发布通用安装包 <code class="mono">SkiffIME-macOS.dmg</code>（117 MB），兼容 Apple Silicon 与 Intel，已通过 Developer ID 签名与 Apple 公证。</li>
+                <li data-i18n="changelog.v010.g3.l2">内含图形安装器「安装轻舟输入法.app」，支持一键安装、保留词库升级与清理卸载。</li>
+                <li data-i18n="changelog.v010.g3.l3">上线全部 10 套双模式皮肤，进一步提升候选响应速度。</li>
               </ul>
             </div>
 
             <div class="release-group">
               <h3>Android</h3>
               <ul>
-                <li data-i18n-html="changelog.v010.g4.l1">发布 APK v2/v3 正式签名包 <code class="mono">SkiffIME-Android.apk</code>（180 MB），包含 <code class="mono">arm64-v8a</code> 与 <code class="mono">x86_64</code> 架构。</li>
-                <li data-i18n-html="changelog.v010.g4.l2">内置压缩后的 190 万全量离线词库（首次启动解压后零拷贝 <code class="mono">mmap</code>）、端侧 AI 重排、手写识别与 <code class="mono">sherpa-onnx</code> 离线语音推理库。</li>
-                <li data-i18n="changelog.v010.g4.l3">优化按键视图复用与解耦锁竞争，新增顶栏快捷切换键盘按钮，改善蓝牙按键音积压与标点光学居中。</li>
+                <li data-i18n-html="changelog.v010.g4.l1">发布正式签名安装包 <code class="mono">SkiffIME-Android.apk</code>（180 MB），支持 Android 8.0 及以上系统。</li>
+                <li data-i18n="changelog.v010.g4.l2">内置 190 万全量离线词库、端侧离线智能联想、手写识别与离线语音支持。</li>
+                <li data-i18n="changelog.v010.g4.l3">提升打字流畅度，新增顶栏快捷切换键盘按钮，改善蓝牙按键音延迟与标点居中显示。</li>
               </ul>
             </div>
 
@@ -97,7 +97,7 @@
               <h3 data-i18n="changelog.v010.g5.h">iOS（TestFlight）</h3>
               <ul>
                 <li data-i18n-html="changelog.v010.g5.l1">完成 <code class="mono">0.1.0 (4)</code> 归档，通过 Apple TestFlight 渠道准备公开内测。</li>
-                <li data-i18n="changelog.v010.g5.l2">键盘扩展内置 190 万全量离线词库、端侧 AI 重排与手写模型；修复符号页滑动切换、U 模式内嵌胶囊宽度以及剪贴板弹窗时序。</li>
+                <li data-i18n="changelog.v010.g5.l2">键盘扩展内置 190 万全量离线词库、端侧离线智能联想与手写识别；优化符号页滑动切换、U 模式布局以及剪贴板弹窗时序。</li>
               </ul>
             </div>
           </div>
@@ -113,7 +113,7 @@
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>v0.1.0</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span>MIT License</span>
+        <span>© 2026 SkiffIME</span>
       </div>
       <div class="footer-links">
         <a href="download.html" data-i18n="common.footer.download">下载</a>

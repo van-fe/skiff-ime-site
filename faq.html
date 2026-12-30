@@ -38,7 +38,7 @@
     <section class="page-head">
       <div class="container">
         <h1 class="page-title" data-i18n="faq.head.title">隐私与常见问题</h1>
-        <p class="page-desc" data-i18n="faq.head.desc">输入法直接接触日常文字，轻舟输入法默认在设备本地完成解码、重排、手写与语音转写。</p>
+        <p class="page-desc" data-i18n="faq.head.desc">输入法直接接触日常文字，轻舟输入法默认在设备本地完成输入、智能联想、手写与语音转写。</p>
       </div>
     </section>
 
@@ -56,8 +56,8 @@
             <p data-i18n="faq.p1.p">基础拼音、双拼、T9、拼写 Plus、简繁与词频学习全部在本地执行，不向任何服务器发送击键内容或输入记录。</p>
           </article>
           <article class="privacy-cell">
-            <h3 data-i18n="faq.p2.h">本地文件 AEAD 加密</h3>
-            <p data-i18n="faq.p2.p">用户训练数据、自学习模型与换机迁移包使用 ChaCha20-Poly1305 认证加密，避免明文敏感内容落盘。</p>
+            <h3 data-i18n="faq.p2.h">本地加密保护</h3>
+            <p data-i18n="faq.p2.p">个人学习记录、使用习惯与换机迁移包在本地加密保存，避免敏感内容以明文落盘。</p>
           </article>
           <article class="privacy-cell">
             <h3 data-i18n="faq.p3.h">局域网点对点同步</h3>
@@ -65,7 +65,7 @@
           </article>
           <article class="privacy-cell">
             <h3 data-i18n="faq.p4.h">端侧离线语音</h3>
-            <p data-i18n-html="faq.p4.p">Android 离线语音基于 <code class="inline-code mono">sherpa-onnx</code> 在手机端本地推理，音频只在设备内处理，不上传云端识别服务。</p>
+            <p data-i18n="faq.p4.p">Android 离线语音完全在手机端本地处理，音频不上传云端识别服务。</p>
           </article>
         </div>
       </div>
@@ -83,9 +83,9 @@
           <details class="faq-item" open>
             <summary data-i18n="faq.q1.q">为什么桌面安装包约 117 MB、Android 安装包约 180 MB？</summary>
             <div class="faq-body">
-              <p data-i18n="faq.q1.p1">为了保证断网可用与低延迟体验，四端安装包均直接内置全量离线资源：</p>
-              <p data-i18n-html="faq.q1.p2">桌面端包含 190 万词条的 <code class="mono">jade_dict.jbdc</code>（未压缩约 154 MB）、端侧神经网络重排模型（约 47 MB）和手写模型（约 10 MB），压缩后约为 117 MB。</p>
-              <p data-i18n-html="faq.q1.p3">Android 端同时打包了 <code class="mono">arm64-v8a</code> 与 <code class="mono">x86_64</code> 双架构库、压缩后的 190 万全量词库 <code class="mono">jade_dict.jbdc</code>（原始 154 MB，APK 内压缩至约 65 MB，首次启动解压一次后零拷贝 <code class="mono">mmap</code>）、神经网络模型（约 47 MB）、手写模型（约 10 MB）以及 <code class="mono">sherpa-onnx</code> 离线语音推理库（约 54 MB）。</p>
+              <p data-i18n="faq.q1.p1">为了保证断网可用与快速响应，四端安装包均直接内置全量离线资源：</p>
+              <p data-i18n="faq.q1.p2">桌面端直接内置完整的 190 万词条离线词库、端侧离线智能联想与手写识别资源，开箱即用。</p>
+              <p data-i18n="faq.q1.p3">Android 端在完整 190 万离线词库、智能联想与手写识别之外，还额外内置离线语音支持。</p>
             </div>
           </details>
 
@@ -107,14 +107,14 @@
           <details class="faq-item">
             <summary data-i18n="faq.q4.q">iOS 键盘扩展需要开启「允许完全访问」吗？</summary>
             <div class="faq-body">
-              <p data-i18n="faq.q4.p1">不需要。关闭完全访问时，键盘扩展仍可完整使用内置的 190 万离线词库、端侧 AI 重排、手写识别、双拼与 T9 输入。只有使用剪贴板快捷功能、按键音效或局域网同步等系统受限能力时，才需要按需开启。</p>
+              <p data-i18n="faq.q4.p1">不需要。关闭完全访问时，键盘扩展仍可完整使用内置的 190 万离线词库、端侧离线智能联想、手写识别、双拼与 T9 输入。只有使用剪贴板快捷功能、按键音效或局域网同步等系统受限能力时，才需要按需开启。</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q5.q">Android 离线语音输入怎么启用？</summary>
             <div class="faq-body">
-              <p data-i18n-html="faq.q5.p1">由于语音识别模型体积较大，APK 仅内置推理库，不预装模型文件。安装后进入「轻舟输入法设置 → 离线语音输入」，可一键下载（支持 HuggingFace 官方、镜像地址与断点续传），也可手动导入本地的 <code class="mono">model.int8.onnx</code>、<code class="mono">tokens.txt</code> 与 <code class="mono">silero_vad.onnx</code>。</p>
+              <p data-i18n="faq.q5.p1">由于离线语音包体积较大，安装包默认不预装。安装后进入「轻舟输入法设置 → 离线语音输入」，即可按需下载或本地导入离线语音包。</p>
             </div>
           </details>
 
@@ -150,7 +150,7 @@
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>v0.1.0</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span>MIT License</span>
+        <span>© 2026 SkiffIME</span>
       </div>
       <div class="footer-links">
         <a href="download.html" data-i18n="common.footer.download">下载</a>

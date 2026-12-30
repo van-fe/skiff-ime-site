@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>轻舟输入法 SkiffIME — 跨平台纯 Rust 输入法</title>
-  <meta name="description" content="轻舟输入法（SkiffIME）采用纯安全 Rust 核心引擎与零拷贝词库，四端统一内置 190 万全量词条，提供 Windows、macOS、Android 直接下载，iOS 通过 TestFlight 分发。">
+  <title>轻舟输入法 SkiffIME — 跨平台离线中文输入法</title>
+  <meta name="description" content="轻舟输入法（SkiffIME）是一款轻量、快速、离线优先的跨平台中文输入法，四端统一内置 190 万全量词条，提供 Windows、macOS、Android 直接下载，iOS 通过 TestFlight 分发。">
   <meta name="theme-color" content="#F5F8F6">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/skiff-icon-512.png">
@@ -40,7 +40,7 @@
         <div class="hero-copy">
           <h1 class="hero-title" data-i18n="home.hero.title">轻舟已过万重山</h1>
           <p class="hero-desc" data-i18n="home.hero.desc">
-            基于纯安全 Rust 核心引擎与零拷贝词库打造，端侧离线完成解码、手写与语音识别。覆盖 Windows、macOS、Android 与 iOS 四个平台，击键与词库默认留在本地。
+            轻量、快速、离线优先的跨平台中文输入法，本地完成拼音、手写与语音输入。覆盖 Windows、macOS、Android 与 iOS 四个平台，击键与词库默认留在本地。
           </p>
           <div class="hero-actions">
             <a id="primary-cta" class="btn btn-primary" href="download.html" data-i18n="home.hero.ctaPrimary">前往下载中心</a>
@@ -119,16 +119,16 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="home.core.title">核心能力</h2>
-            <p data-i18n="home.core.desc">五端共享同一套解码核心与 C-ABI 接口，兼顾桌面效率与移动端内存约束。</p>
+            <p data-i18n="home.core.desc">桌面与移动端保持一致的输入体验，兼顾即时响应与轻量占用。</p>
           </div>
           <a class="text-link" href="features.html" data-i18n="home.core.link">查看双拼键位与全部功能</a>
         </div>
 
         <dl class="feature-rows">
           <div class="feature-row">
-            <dt data-i18n="home.core.r1.dt">纯 Rust 引擎与零拷贝词库</dt>
-            <dd data-i18n-html="home.core.r1.dd">
-              核心引擎 <code class="mono">crates/ime-core</code> 零外部依赖，通过只读 <code class="mono">mmap</code> 直接映射 JBDC v4 词库镜像，四端统一内置 190 万全量词条，冷启动耗时低于 1 ms。
+            <dt data-i18n="home.core.r1.dt">原生高性能引擎与 190 万离线词库</dt>
+            <dd data-i18n="home.core.r1.dd">
+              四端统一内置 190 万全量离线词库，打开即可流畅输入，无需联网等待，响应干脆利落。
             </dd>
           </div>
           <div class="feature-row">
@@ -145,14 +145,14 @@
           </div>
           <div class="feature-row">
             <dt data-i18n="home.core.r4.dt">端侧离线智能、手写与语音</dt>
-            <dd data-i18n-html="home.core.r4.dd">
-              四端内置端侧神经网络重排与 <code class="mono">.jhw</code> 手写识别模型。Android 端额外集成 <code class="mono">sherpa-onnx</code> 离线语音引擎，按需下载模型即可本地转写，录音不离机。
+            <dd data-i18n="home.core.r4.dd">
+              四端均内置端侧离线智能联想与手写识别。Android 端还支持按需启用离线语音输入，音频全程留在设备本地处理。
             </dd>
           </div>
           <div class="feature-row">
             <dt data-i18n="home.core.r5.dt">本地隐私与加密同步</dt>
             <dd data-i18n="home.core.r5.dd">
-              基础输入全程离线运行，不上传击键记录。用户训练数据、自学习模型与换机迁移包采用 ChaCha20-Poly1305 加密，支持局域网跨设备发现与同步。
+              基础输入全程离线运行，不上传击键记录。本地学习记录与换机迁移包均加密保存，并支持局域网跨设备加密同步。
             </dd>
           </div>
         </dl>
@@ -182,7 +182,7 @@
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>v0.1.0</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span>MIT License</span>
+        <span>© 2026 SkiffIME</span>
       </div>
       <div class="footer-links">
         <a href="download.html" data-i18n="common.footer.download">下载</a>

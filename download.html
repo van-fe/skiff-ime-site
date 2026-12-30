@@ -57,7 +57,7 @@
             <p data-i18n="download.tf.body1">
               iOS 端暂时仅通过 Apple TestFlight 分发。公开邀请链接就绪后，将直接在本页开放安装入口。届时在 iPhone 或 iPad 上先从 App Store 安装官方 TestFlight，再点击本页链接即可加入测试并安装「轻舟输入法」。
             </p>
-            <p class="testflight-meta" data-i18n="download.tf.body2">当前构建目标为 iOS 15.0 及以上，键盘扩展内置 190 万全量离线词库、端侧 AI 重排与手写模型，无需开启完全访问即可完整离线输入。</p>
+            <p class="testflight-meta" data-i18n="download.tf.body2">当前构建目标为 iOS 15.0 及以上，键盘扩展内置 190 万全量离线词库、端侧离线智能联想与手写识别，无需开启完全访问即可完整离线输入。</p>
             <button type="button" id="btn-close-testflight" class="btn btn-secondary btn-sm" data-i18n="download.tf.close">收起说明</button>
           </div>
         </div>
@@ -69,7 +69,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="download.spec.title">四端规格对比</h2>
-            <p data-i18n-html="download.spec.desc">四端统一内置 190 万全量词条（JBDC v4 只读 <code class="inline-code mono">mmap</code> 零拷贝映射）。</p>
+            <p data-i18n="download.spec.desc">四端统一内置 190 万全量离线词库，断网也能流畅输入。</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -88,37 +88,37 @@
             <tbody>
               <tr>
                 <td>Windows</td>
-                <td data-i18n="download.spec.win.req">Windows 10 / 11，x64</td>
+                <td data-i18n="download.spec.win.req">Windows 10 / 11（64 位）</td>
                 <td data-i18n-html="download.spec.win.format"><code class="mono">.exe</code> 单文件安装程序</td>
                 <td data-i18n="download.spec.win.dict">190 万词条</td>
-                <td data-i18n="download.spec.win.ai">AI 重排、手写识别</td>
+                <td data-i18n="download.spec.win.ai">智能联想、手写识别</td>
                 <td data-i18n="download.spec.win.upgrade">双击覆盖升级，系统应用列表或开始菜单卸载</td>
-                <td data-i18n="download.spec.win.sign">零外部运行库依赖</td>
+                <td data-i18n="download.spec.win.sign">无需额外运行库</td>
               </tr>
               <tr>
                 <td>macOS</td>
-                <td data-i18n="download.spec.mac.req">macOS 13 及以上，arm64 / x86_64</td>
+                <td data-i18n="download.spec.mac.req">macOS 13 及以上（Apple Silicon / Intel）</td>
                 <td data-i18n-html="download.spec.mac.format"><code class="mono">.dmg</code> 图形安装镜像</td>
                 <td data-i18n="download.spec.mac.dict">190 万词条</td>
-                <td data-i18n="download.spec.mac.ai">AI 重排、10 套双模式皮肤</td>
+                <td data-i18n="download.spec.mac.ai">智能联想、10 套双模式皮肤</td>
                 <td data-i18n="download.spec.mac.upgrade">双击运行安装器，支持一键升级与卸载</td>
                 <td data-i18n="download.spec.mac.sign">Developer ID 签名与 Apple 公证</td>
               </tr>
               <tr>
                 <td>Android</td>
-                <td data-i18n="download.spec.and.req">Android 8.0 及以上，arm64-v8a / x86_64</td>
+                <td data-i18n="download.spec.and.req">Android 8.0 及以上</td>
                 <td data-i18n-html="download.spec.and.format"><code class="mono">.apk</code> 安装包</td>
                 <td data-i18n="download.spec.and.dict">190 万词条</td>
-                <td data-i18n="download.spec.and.ai">AI 重排、手写识别、离线语音推理库</td>
+                <td data-i18n="download.spec.and.ai">智能联想、手写识别、离线语音</td>
                 <td data-i18n="download.spec.and.upgrade">下载新版覆盖安装，系统应用设置卸载</td>
-                <td data-i18n="download.spec.and.sign">APK v2 / v3 正式签名</td>
+                <td data-i18n="download.spec.and.sign">正式签名安装包</td>
               </tr>
               <tr>
                 <td>iOS</td>
                 <td data-i18n="download.spec.ios.req">iOS 15.0 及以上，iPhone / iPad</td>
                 <td data-i18n="download.spec.ios.format">Apple TestFlight</td>
                 <td data-i18n="download.spec.ios.dict">190 万词条</td>
-                <td data-i18n="download.spec.ios.ai">AI 重排、手写识别</td>
+                <td data-i18n="download.spec.ios.ai">智能联想、手写识别</td>
                 <td data-i18n="download.spec.ios.upgrade">通过 TestFlight 更新，长按图标移除</td>
                 <td data-i18n="download.spec.ios.sign">App Store Connect 内测签名</td>
               </tr>
@@ -165,7 +165,7 @@
             <ol class="step-list">
               <li data-i18n-html="download.install.and.s1">下载已签名的 <code class="mono">SkiffIME-Android.apk</code>，在系统提示时允许安装来自浏览器的应用。</li>
               <li data-i18n="download.install.and.s2">打开「轻舟输入法」应用，按引导在系统设置中启用轻舟键盘并设为默认输入法。</li>
-              <li data-i18n="download.install.and.s3">后续版本下载新版 APK 直接覆盖安装即可；如需离线语音输入，进入「设置 → 离线语音输入」按需下载或导入语音模型。</li>
+              <li data-i18n="download.install.and.s3">后续版本下载新版 APK 直接覆盖安装即可；如需离线语音输入，进入「设置 → 离线语音输入」按需下载或导入语音包。</li>
             </ol>
           </div>
 
@@ -222,7 +222,7 @@
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>v0.1.0</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span>MIT License</span>
+        <span>© 2026 SkiffIME</span>
       </div>
       <div class="footer-links">
         <a href="download.html" data-i18n="common.footer.download">下载</a>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>功能与输入技巧 — 轻舟输入法 SkiffIME</title>
-  <meta name="description" content="了解轻舟输入法全部输入模式、7 套双拼方案键位速查、拼写 Plus 表达式语法、10 套双模式皮肤预览以及端侧离线 AI、手写与语音能力。">
+  <meta name="description" content="了解轻舟输入法全部输入模式、7 套双拼方案键位速查、拼写 Plus 表达式语法、10 套双模式皮肤预览以及端侧离线智能、手写与语音能力。">
   <meta name="theme-color" content="#F5F8F6">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/skiff-icon-512.png">
@@ -38,7 +38,7 @@
     <section class="page-head">
       <div class="container">
         <h1 class="page-title" data-i18n="features.head.title">功能与输入技巧</h1>
-        <p class="page-desc" data-i18n="features.head.desc">基于统一的 Rust 解码核心，全平台共享相同的输入规则、拼写 Plus 与专业词库。</p>
+        <p class="page-desc" data-i18n="features.head.desc">全平台共享相同的输入规则、拼写 Plus 与专业词库，跨设备切换无需重新适应。</p>
         <div class="jump-links">
           <a href="#modes" data-i18n="features.jump.modes">输入模式</a>
           <a href="#shuangpin" data-i18n="features.jump.shuangpin">双拼方案</a>
@@ -54,17 +54,17 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="features.modes.title">输入模式一览</h2>
-            <p data-i18n-html="features.modes.desc">所有解码逻辑均在 <code class="inline-code mono">crates/ime-core</code> 内完成，避免各端行为不一致。</p>
+            <p data-i18n="features.modes.desc">Windows、macOS、Android 与 iOS 保持一致的输入规则与候选体验。</p>
           </div>
         </div>
         <dl class="feature-rows">
           <div class="feature-row">
             <dt data-i18n="features.modes.r1.dt">全拼与声母简拼</dt>
-            <dd data-i18n-html="features.modes.r1.dd">基于 DAG + Viterbi 整句解码与光标内嵌编辑，支持全拼与声母简拼（如 <code class="mono">qzsr</code>）混合输入，同时提供 26 键邻键纠错与渐进上屏。</dd>
+            <dd data-i18n-html="features.modes.r1.dd">支持流畅的整句输入与光标内嵌编辑，兼容全拼与声母简拼（如 <code class="mono">qzsr</code>）混合输入，并具备智能拼写容错。</dd>
           </div>
           <div class="feature-row">
             <dt data-i18n="features.modes.r2.dt">T9 九宫格</dt>
-            <dd data-i18n="features.modes.r2.dd">移动端内置完整 9 键拼音与简拼索引，支持整句消歧、词性校准及带单音节保护的英文前缀补全。</dd>
+            <dd data-i18n="features.modes.r2.dd">专为手机单手输入优化，支持整句拼音、简拼快捷输入与英文前缀补全。</dd>
           </div>
           <div class="feature-row">
             <dt data-i18n="features.modes.r3.dt">18 项模糊音</dt>
@@ -113,7 +113,7 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="features.sp.title">7 套双拼方案速查</h2>
-            <p data-i18n-html="features.sp.desc">键位定义直接对应引擎 <code class="inline-code mono">crates/ime-core/src/pinyin.rs</code> 中的实现。</p>
+            <p data-i18n="features.sp.desc">汇总 7 套主流双拼方案的常用键位速查。</p>
           </div>
         </div>
         <div class="scheme-shell">
@@ -225,25 +225,25 @@
         <div class="section-head">
           <div>
             <h2 data-i18n="features.ondevice.title">端侧智能与跨设备同步</h2>
-            <p data-i18n="features.ondevice.desc">在保证低延迟与隐私安全的前提下，将语言模型重排、手写、语音和同步留在本地网络。</p>
+            <p data-i18n="features.ondevice.desc">在保证快速响应与隐私安全的前提下，将智能联想、手写、语音和同步留在本地网络。</p>
           </div>
         </div>
         <dl class="feature-rows">
           <div class="feature-row">
-            <dt data-i18n="features.ondevice.r1.dt">端侧离线神经重排</dt>
-            <dd data-i18n-html="features.ondevice.r1.dd">通过纯 Rust 推理 crate <code class="mono">ime-neural</code> 加载随包分发的离线模型，对长句候选和易混词进行本地重排，不依赖云端请求。</dd>
+            <dt data-i18n="features.ondevice.r1.dt">端侧离线智能联想</dt>
+            <dd data-i18n="features.ondevice.r1.dd">内置离线语言智能，直接在设备本地优化长句候选与语境搭配，无需联网请求。</dd>
           </div>
           <div class="feature-row">
             <dt data-i18n="features.ondevice.r2.dt">离线手写识别</dt>
-            <dd data-i18n-html="features.ondevice.r2.dd">基于 <code class="mono">jade_handwriting.jhw</code> 手写模型，支持叠写与多字连写切分，遇到不认识的生僻字可直接手写输入。</dd>
+            <dd data-i18n="features.ondevice.r2.dd">支持叠写与多字连写输入，遇到不认识的生僻字可直接离线手写输入。</dd>
           </div>
           <div class="feature-row">
             <dt data-i18n="features.ondevice.r3.dt">Android 离线语音输入</dt>
-            <dd data-i18n-html="features.ondevice.r3.dd">集成 <code class="mono">sherpa-onnx</code>（SenseVoice-Small int8 + Silero VAD）推理库，模型不打进安装包，可在设置中按需一键下载或本地导入，录音不离开手机。</dd>
+            <dd data-i18n="features.ondevice.r3.dd">可在设置中按需下载或本地导入离线语音包，语音识别全程在手机端本地完成，录音不离开设备。</dd>
           </div>
           <div class="feature-row">
             <dt data-i18n="features.ondevice.r4.dt">局域网加密同步</dt>
-            <dd data-i18n="features.ondevice.r4.dd">支持局域网自动发现与双向 TCP 同步常用语、用户词库与配置；用户训练数据、自学习模型与换机迁移包采用 ChaCha20-Poly1305 加密。</dd>
+            <dd data-i18n="features.ondevice.r4.dd">支持在同一局域网内自动发现已配对设备并同步常用语、用户词库与配置；本地学习记录与换机迁移包全程加密保存。</dd>
           </div>
         </dl>
       </div>
@@ -257,7 +257,7 @@
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>v0.1.0</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span>MIT License</span>
+        <span>© 2026 SkiffIME</span>
       </div>
       <div class="footer-links">
         <a href="download.html" data-i18n="common.footer.download">下载</a>
