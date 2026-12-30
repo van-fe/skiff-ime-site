@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 — 轻舟输入法 SkiffIME</title>
+  <meta name="description" content="轻舟输入法（SkiffIME）隐私政策，涵盖 iOS、macOS、Windows、Android 四端的数据处理、系统权限用途与用户控制方式。">
+  <meta name="theme-color" content="#F5F8F6">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/skiff-icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="轻舟输入法首页">
+        <img class="brand-icon" src="assets/skiff-icon-512.png" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">轻舟输入法</span>
+          <span class="brand-sub">SkiffIME</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="download.html">下载</a>
+        <a href="features.html">功能</a>
+        <a href="faq.html">隐私与问答</a>
+        <a href="changelog.html">更新日志</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1 class="page-title">隐私政策</h1>
+        <p class="page-desc">本政策说明轻舟输入法（SkiffIME）如何处理设备端输入数据、系统权限与可选网络请求，适用于 iOS、macOS、Windows、Android 客户端及本官网。</p>
+        <p class="policy-meta">生效与更新日期：2026-12-30</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>核心承诺</h2>
+          </div>
+        </div>
+        <div class="privacy-grid">
+          <article class="privacy-cell">
+            <h3>不收集个人数据</h3>
+            <p>无需注册账号，不收集姓名、手机号、邮箱或设备广告标识符，不接入第三方广告、统计或崩溃分析 SDK，不进行跨应用追踪。iOS 隐私清单声明为 <code class="inline-code mono">NSPrivacyTracking = false</code>、<code class="inline-code mono">NSPrivacyCollectedDataTypes = []</code>。</p>
+          </article>
+          <article class="privacy-cell">
+            <h3>击键零上传</h3>
+            <p>全拼、双拼、T9、简拼、手写识别、个人词频学习与端侧 AI 续写重排全部在设备本地完成，不向任何服务器上传击键内容或输入记录。</p>
+          </article>
+          <article class="privacy-cell">
+            <h3>本地存储与加密</h3>
+            <p>偏好设置、常用语、自定义表情、个人词频与 AI 记忆仅保存在本机。iOS 通过 App Group（<code class="inline-code mono">group.dev.skiffime.shared</code>）在主 App、键盘扩展与分享扩展之间本地共享；本地训练数据与 <code class="inline-code mono">.skiffbak</code> 迁移包采用 ChaCha20-Poly1305 AEAD 加密。</p>
+          </article>
+          <article class="privacy-cell">
+            <h3>最小化网络访问</h3>
+            <p>应用默认完全离线运行。仅在用户主动触发局域网同步、热词包更新或 Android 语音模型下载时发生网络请求，且不附带用户输入记录或身份信息。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>系统权限与可选网络说明</h2>
+            <p>所有权限与联网能力均为可选。关闭或拒绝后，核心离线打字功能仍可正常使用。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>平台</th>
+                <th>权限或能力</th>
+                <th>是否必需</th>
+                <th>具体用途与数据流向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>iOS</td>
+                <td>允许完全访问（<code class="inline-code mono">RequestsOpenAccess</code>）</td>
+                <td>可选（关闭时可正常离线打字）</td>
+                <td>仅用于读取系统剪贴板、复制与粘贴自定义表情、按键音效/触感、局域网跨设备同步，以及主 App 与键盘扩展配置互通；不上传击键内容。</td>
+              </tr>
+              <tr>
+                <td>iOS</td>
+                <td>本地网络（<code class="inline-code mono">NSLocalNetworkUsageDescription</code>、Bonjour <code class="inline-code mono">_skiffime._tcp</code> / <code class="inline-code mono">_skiffime._udp</code>）</td>
+                <td>可选</td>
+                <td>仅在用户主动使用局域网同步时，在同一局域网内发现已配对设备并端到端加密传输剪贴板、个人词库、AI 记忆与常用语，不经云端服务器中转；测试局域网连通性时仅使用临时会话访问 <code class="inline-code mono">captive.apple.com</code>。</td>
+              </tr>
+              <tr>
+                <td>iOS</td>
+                <td>分享扩展 / 图片选取</td>
+                <td>可选</td>
+                <td>仅将用户主动选择的图片或实况照片保存到本机 App Group 目录作为自定义表情，不上传至任何外部服务器。</td>
+              </tr>
+              <tr>
+                <td>全端</td>
+                <td>公开热词词库更新</td>
+                <td>可选</td>
+                <td>用户主动更新热词时，使用无状态临时会话从 GitHub / jsDelivr 公共镜像只读下载经 Ed25519 签名校验的公开热词包（<code class="inline-code mono">jade_hotwords.jbhw</code>），不上传本机词库或个人数据。</td>
+              </tr>
+              <tr>
+                <td>Android</td>
+                <td>离线语音模型下载</td>
+                <td>可选</td>
+                <td>仅在用户主动点击下载时拉取离线语音模型文件；录音与转写全程在本地 <code class="inline-code mono">sherpa-onnx</code> 推理完成，不上传云端。</td>
+              </tr>
+              <tr>
+                <td>macOS</td>
+                <td>辅助功能</td>
+                <td>可选</td>
+                <td>仅用于在输入成对括号或引号时自动将光标移回中间，不记录或上传屏幕内容。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>数据存储、删除与用户控制</h2>
+          </div>
+        </div>
+        <dl class="feature-rows">
+          <div class="feature-row">
+            <dt>导出与清除</dt>
+            <dd>你可以在应用设置内导出 <code class="inline-code mono">.skiffbak</code> 加密迁移包、重置个人 AI 记忆、清空剪贴板历史或删除个人词库与常用语。</dd>
+          </div>
+          <div class="feature-row">
+            <dt>撤销系统权限</dt>
+            <dd>你可以随时在系统设置中关闭「允许完全访问」「本地网络」或「辅助功能」。关闭后，相关可选功能随即停用，本地离线输入不受影响。</dd>
+          </div>
+          <div class="feature-row">
+            <dt>彻底删除</dt>
+            <dd>卸载应用后，系统会删除应用沙盒及 iOS App Group 中的全部本地数据。Windows 与 macOS 卸载程序支持勾选「同时删除个人词库与配置」以一并清除本地数据。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>政策更新与联系方式</h2>
+          </div>
+        </div>
+        <div class="policy-prose">
+          <p>如后续功能变更涉及数据处理方式调整，我们将在本页面更新内容并标注最新日期。</p>
+          <p>如有隐私咨询、疑问或反馈，请通过 GitHub Issues 联系我们：<a class="text-link" href="https://github.com/van-fe/skiff-ime-site/issues" target="_blank" rel="noopener noreferrer">https://github.com/van-fe/skiff-ime-site/issues</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Privacy Policy Summary (English)</h2>
+          </div>
+        </div>
+        <div class="policy-prose">
+          <p>Effective and last updated: 2026-12-30. This summary applies to SkiffIME across iOS, macOS, Windows, Android, and this website.</p>
+          <ul class="policy-list">
+            <li><strong>No Data Collected / No Tracking:</strong> SkiffIME requires no account and collects no personal information, device identifiers, analytics, crash telemetry, or advertising data. Our iOS Privacy Manifest declares <code class="inline-code mono">NSPrivacyTracking = false</code> and <code class="inline-code mono">NSPrivacyCollectedDataTypes = []</code>.</li>
+            <li><strong>100% On-Device Input &amp; Offline AI:</strong> Pinyin, Shuangpin, T9, Jianpin, handwriting recognition, personal word-frequency learning, and on-device AI continuation/reranking run entirely locally. Keystrokes and typed text are never uploaded.</li>
+            <li><strong>Local Storage &amp; Encryption:</strong> Preferences, quick phrases, custom stickers, and learning data stay on-device (shared locally on iOS via App Group <code class="inline-code mono">group.dev.skiffime.shared</code>). Local training data and <code class="inline-code mono">.skiffbak</code> backups are encrypted with ChaCha20-Poly1305 AEAD.</li>
+            <li><strong>Optional iOS Full Access &amp; Local Network Sync:</strong> The iOS keyboard extension works fully offline without Full Access. Full Access (<code class="inline-code mono">RequestsOpenAccess</code>) is optional and used only for clipboard reading, copying/pasting custom stickers, key sounds/haptics, LAN sync, and sharing settings with the host app. Local Network permission (<code class="inline-code mono">_skiffime._tcp</code> / <code class="inline-code mono">_skiffime._udp</code>) is used only when the user initiates peer-to-peer encrypted LAN sync (with an ephemeral reachability check to <code class="inline-code mono">captive.apple.com</code>).</li>
+            <li><strong>Optional Read-Only Hotword Pack Download:</strong> When manually triggered, SkiffIME fetches an Ed25519-signed public hotword pack (<code class="inline-code mono">jade_hotwords.jbhw</code>) from GitHub / jsDelivr mirrors via an ephemeral session without uploading any user data.</li>
+            <li><strong>User Control &amp; Contact:</strong> Users can export/clear local data inside app settings, revoke system permissions at any time, or delete all local data by uninstalling the app. For privacy inquiries, open an issue at <a class="text-link" href="https://github.com/van-fe/skiff-ime-site/issues" target="_blank" rel="noopener noreferrer">https://github.com/van-fe/skiff-ime-site/issues</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">轻舟输入法 SkiffIME</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>v0.1.0</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="download.html">下载</a>
+        <a href="features.html">功能</a>
+        <a href="faq.html">隐私与问答</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="https://github.com/van-fe/skiff-ime-site/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        <a href="https://github.com/van-fe/skiff-ime-site" target="_blank" rel="noopener noreferrer">页面仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="release-config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

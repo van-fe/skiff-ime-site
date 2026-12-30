@@ -13,6 +13,7 @@
 | `download.html` | 下载中心：四端直链、规格对比、SHA-256 校验与安装/升级/卸载指引 |
 | `features.html` | 功能与技巧：输入模式、7 套双拼方案速查、拼写 Plus、10 套双模式皮肤预览 |
 | `faq.html` | 隐私与常见问题：离线安全说明、权限与故障排查 |
+| `privacy.html` | 隐私政策：四端数据处理、权限用途、用户控制与英文摘要（供 iOS TestFlight 提审） |
 | `changelog.html` | 更新日志：各版本发布记录 |
 | `release-config.js` | 全站共享的版本号、安装包直链、大小、SHA-256 与 iOS TestFlight 链接 |
 | `site.js` | 共享交互逻辑（平台识别、候选栏演示、双拼切换、皮肤预览、校验值复制） |
