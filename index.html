@@ -108,7 +108,7 @@
             <p>
               iOS 端暂时仅通过 Apple TestFlight 分发。公开邀请链接就绪后，将直接在本页开放安装入口。届时在 iPhone 或 iPad 上先从 App Store 安装官方 TestFlight，再点击本页链接即可加入测试并安装「轻舟输入法」。
             </p>
-            <p class="testflight-meta">当前构建目标为 iOS 15.0 及以上，键盘扩展内嵌 16 万词精简词库，无需开启完全访问即可完整离线输入。</p>
+            <p class="testflight-meta">当前构建目标为 iOS 15.0 及以上，键盘扩展内置 69 万移动端离线词库、端侧 AI 重排与手写模型，无需开启完全访问即可完整离线输入。</p>
             <button type="button" id="btn-close-testflight" class="btn btn-secondary btn-sm">收起说明</button>
           </div>
         </div>
@@ -126,7 +126,7 @@
           <div class="feature-row">
             <dt>纯 Rust 引擎与零拷贝词库</dt>
             <dd>
-              核心引擎 <code class="mono">crates/ime-core</code> 零外部依赖，通过只读 <code class="mono">mmap</code> 直接映射 JBDC v4 词库镜像，桌面端保留 90 万词条、移动端保留 16 万高频词条，冷启动耗时低于 1 ms。
+              核心引擎 <code class="mono">crates/ime-core</code> 零外部依赖，通过只读 <code class="mono">mmap</code> 直接映射 JBDC v4 词库镜像，桌面端内置 190 万词条、移动端内置 69 万词条，冷启动耗时低于 1 ms。
             </dd>
           </div>
           <div class="feature-row">
