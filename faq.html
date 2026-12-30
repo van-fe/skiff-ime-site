@@ -76,11 +76,11 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>为什么桌面安装包约 117 MB、Android 安装包约 168 MB？</summary>
+            <summary>为什么桌面安装包约 117 MB、Android 安装包约 180 MB？</summary>
             <div class="faq-body">
-              <p>为了保证断网可用与低延迟体验，安装包内直接内置了离线资源：</p>
+              <p>为了保证断网可用与低延迟体验，四端安装包均直接内置全量离线资源：</p>
               <p>桌面端包含 190 万词条的 <code class="mono">jade_dict.jbdc</code>（未压缩约 154 MB）、端侧神经网络重排模型（约 47 MB）和手写模型（约 10 MB），压缩后约为 117 MB。</p>
-              <p>Android 端同时打包了 <code class="mono">arm64-v8a</code> 与 <code class="mono">x86_64</code> 双架构库、69 万词条的 <code class="mono">jade_dict_mobile.jbdc</code>（约 53 MB）、神经网络模型（约 47 MB）、手写模型（约 10 MB）以及 <code class="mono">sherpa-onnx</code> 离线语音推理库（约 54 MB）。</p>
+              <p>Android 端同时打包了 <code class="mono">arm64-v8a</code> 与 <code class="mono">x86_64</code> 双架构库、压缩后的 190 万全量词库 <code class="mono">jade_dict.jbdc</code>（原始 154 MB，APK 内压缩至约 65 MB，首次启动解压一次后零拷贝 <code class="mono">mmap</code>）、神经网络模型（约 47 MB）、手写模型（约 10 MB）以及 <code class="mono">sherpa-onnx</code> 离线语音推理库（约 54 MB）。</p>
             </div>
           </details>
 
@@ -102,7 +102,7 @@
           <details class="faq-item">
             <summary>iOS 键盘扩展需要开启「允许完全访问」吗？</summary>
             <div class="faq-body">
-              <p>不需要。关闭完全访问时，键盘扩展仍可完整使用内置的 69 万离线词库、端侧 AI 重排、手写识别、双拼与 T9 输入。只有使用剪贴板快捷功能、按键音效或局域网同步等系统受限能力时，才需要按需开启。</p>
+              <p>不需要。关闭完全访问时，键盘扩展仍可完整使用内置的 190 万离线词库、端侧 AI 重排、手写识别、双拼与 T9 输入。只有使用剪贴板快捷功能、按键音效或局域网同步等系统受限能力时，才需要按需开启。</p>
             </div>
           </details>
 

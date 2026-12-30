@@ -53,7 +53,7 @@
             <p>
               iOS 端暂时仅通过 Apple TestFlight 分发。公开邀请链接就绪后，将直接在本页开放安装入口。届时在 iPhone 或 iPad 上先从 App Store 安装官方 TestFlight，再点击本页链接即可加入测试并安装「轻舟输入法」。
             </p>
-            <p class="testflight-meta">当前构建目标为 iOS 15.0 及以上，键盘扩展内置 69 万移动端离线词库、端侧 AI 重排与手写模型，无需开启完全访问即可完整离线输入。</p>
+            <p class="testflight-meta">当前构建目标为 iOS 15.0 及以上，键盘扩展内置 190 万全量离线词库、端侧 AI 重排与手写模型，无需开启完全访问即可完整离线输入。</p>
             <button type="button" id="btn-close-testflight" class="btn btn-secondary btn-sm">收起说明</button>
           </div>
         </div>
@@ -65,7 +65,7 @@
         <div class="section-head">
           <div>
             <h2>四端规格对比</h2>
-            <p>桌面端内置完整 190 万词条，移动端内置 69 万词条以兼顾扩展内存限制与包体大小。</p>
+            <p>四端统一内置 190 万全量词条（JBDC v4 只读 <code class="inline-code mono">mmap</code> 零拷贝映射）。</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -104,7 +104,7 @@
                 <td>Android</td>
                 <td>Android 8.0 及以上，arm64-v8a / x86_64</td>
                 <td><code class="mono">.apk</code> 安装包</td>
-                <td>69 万词条</td>
+                <td>190 万词条</td>
                 <td>AI 重排、手写识别、离线语音推理库</td>
                 <td>下载新版覆盖安装，系统应用设置卸载</td>
                 <td>APK v2 / v3 正式签名</td>
@@ -113,7 +113,7 @@
                 <td>iOS</td>
                 <td>iOS 15.0 及以上，iPhone / iPad</td>
                 <td>Apple TestFlight</td>
-                <td>69 万词条</td>
+                <td>190 万词条</td>
                 <td>AI 重排、手写识别</td>
                 <td>通过 TestFlight 更新，长按图标移除</td>
                 <td>App Store Connect 内测签名</td>

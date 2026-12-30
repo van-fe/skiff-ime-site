@@ -55,7 +55,7 @@
             <div class="release-group">
               <h3>核心引擎与词库</h3>
               <ul>
-                <li>基于零外部依赖的纯安全 Rust 核心（<code class="mono">crates/ime-core</code>）与 JBDC v4 零拷贝 <code class="mono">mmap</code> 词库：桌面端 190 万词条（1,905,374），移动端 69 万词条（694,268）。</li>
+                <li>基于零外部依赖的纯安全 Rust 核心（<code class="mono">crates/ime-core</code>）与 JBDC v4 零拷贝 <code class="mono">mmap</code> 词库，四端统一内置 190 万全量词条（1,905,374）。</li>
                 <li>完整支持全拼、简拼、7 种双拼、T9 九宫格、18 项模糊音、繁简转换、U 模式拆字与五笔画、拼写 Plus、中英交错混输与双向自动空格。</li>
                 <li>扩展 2+2 及 3/5 字复合词权重校准与 T9 整句消歧，补充英文 Shift 大写保留与 6.5k 英文词库。</li>
                 <li>用户训练数据、自学习模型与换机迁移包启用 ChaCha20-Poly1305 AEAD 加密；重做局域网跨设备发现与双向 TCP 同步。</li>
@@ -83,8 +83,8 @@
             <div class="release-group">
               <h3>Android</h3>
               <ul>
-                <li>发布 APK v2/v3 正式签名包 <code class="mono">SkiffIME-Android.apk</code>（168 MB），包含 <code class="mono">arm64-v8a</code> 与 <code class="mono">x86_64</code> 架构。</li>
-                <li>内置 69 万离线词库、端侧 AI 重排、手写识别与 <code class="mono">sherpa-onnx</code> 离线语音推理库。</li>
+                <li>发布 APK v2/v3 正式签名包 <code class="mono">SkiffIME-Android.apk</code>（180 MB），包含 <code class="mono">arm64-v8a</code> 与 <code class="mono">x86_64</code> 架构。</li>
+                <li>内置压缩后的 190 万全量离线词库（首次启动解压后零拷贝 <code class="mono">mmap</code>）、端侧 AI 重排、手写识别与 <code class="mono">sherpa-onnx</code> 离线语音推理库。</li>
                 <li>优化按键视图复用与解耦锁竞争，新增顶栏快捷切换键盘按钮，改善蓝牙按键音积压与标点光学居中。</li>
               </ul>
             </div>
@@ -93,7 +93,7 @@
               <h3>iOS（TestFlight）</h3>
               <ul>
                 <li>完成 <code class="mono">0.1.0 (4)</code> 归档，通过 Apple TestFlight 渠道准备公开内测。</li>
-                <li>键盘扩展内置 69 万离线词库、端侧 AI 重排与手写模型；修复符号页滑动切换、U 模式内嵌胶囊宽度以及剪贴板弹窗时序。</li>
+                <li>键盘扩展内置 190 万全量离线词库、端侧 AI 重排与手写模型；修复符号页滑动切换、U 模式内嵌胶囊宽度以及剪贴板弹窗时序。</li>
               </ul>
             </div>
           </div>
