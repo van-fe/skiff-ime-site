@@ -22,8 +22,8 @@
 ## 发布新版本安装包
 
 1. 将以下 3 个文件放入 `.release-staging/`（已加入 `.gitignore`，不会提交进 Git）：
-   - `SkiffIME-Windows-x64.zip`
-   - `SkiffIME-macOS.zip`
+   - `SkiffIME-Windows-Setup.exe`
+   - `SkiffIME-macOS.dmg`
    - `SkiffIME-Android.apk`（须为使用同一正式签名密钥签名的 APK）
 2. 执行发布脚本：
 

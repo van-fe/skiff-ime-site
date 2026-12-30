@@ -6,8 +6,8 @@ REPO="van-fe/skiff-ime-site"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STAGING="$ROOT/.release-staging"
 
-WIN_FILE="$STAGING/SkiffIME-Windows-x64.zip"
-MAC_FILE="$STAGING/SkiffIME-macOS.zip"
+WIN_FILE="$STAGING/SkiffIME-Windows-Setup.exe"
+MAC_FILE="$STAGING/SkiffIME-macOS.dmg"
 APK_FILE="$STAGING/SkiffIME-Android.apk"
 
 for f in "$WIN_FILE" "$MAC_FILE" "$APK_FILE"; do
@@ -37,13 +37,13 @@ cat > "$NOTES_FILE" <<EOF
 
 | 平台 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- | --- |
-| Windows (x64) | \`SkiffIME-Windows-x64.zip\` | ${WIN_MB} | \`${WIN_SHA}\` |
-| macOS | \`SkiffIME-macOS.zip\` | ${MAC_MB} | \`${MAC_SHA}\` |
+| Windows (x64) | \`SkiffIME-Windows-Setup.exe\` | ${WIN_MB} | \`${WIN_SHA}\` |
+| macOS (Universal, 已公证) | \`SkiffIME-macOS.dmg\` | ${MAC_MB} | \`${MAC_SHA}\` |
 | Android (已签名) | \`SkiffIME-Android.apk\` | ${APK_MB} | \`${APK_SHA}\` |
 
-### 安装提示
-- **Windows**：解压后运行 \`install-windows-ime.cmd\`；后续更新可运行 \`update-windows-ime.cmd\` 无感热更新。
-- **macOS**：解压后将 \`SkiffIME.app\` 移至 \`~/Library/Input Methods/\`，注销重登后在系统设置中添加「轻舟输入法」。
+### 安装与升级提示
+- **Windows**：双击 \`SkiffIME-Windows-Setup.exe\` 一键安装或升级（保留个人词库与设置），可在系统「已安装的应用」或开始菜单卸载。
+- **macOS**：打开 \`SkiffIME-macOS.dmg\` 并运行「安装轻舟输入法」，支持一键安装、保留词库升级与卸载；镜像已通过 Apple 签名与公证，兼容 Apple Silicon 与 Intel。
 - **Android**：下载 \`SkiffIME-Android.apk\` 并允许安装未知应用，打开应用启用并设为默认输入法。
 EOF
 

@@ -174,17 +174,17 @@
 
           <div id="panel-windows" class="install-panel" role="tabpanel" aria-labelledby="tab-windows">
             <ol class="step-list">
-              <li>下载并解压 <code class="mono">SkiffIME-Windows-x64.zip</code> 到任意英文目录。</li>
-              <li>运行目录内的 <code class="mono">install-windows-ime.cmd</code> 完成 TSF 组件与托盘服务安装。</li>
-              <li>在任务栏语言栏切换到「轻舟输入法」即可开始输入。后续更新只需运行 <code class="mono">update-windows-ime.cmd</code>，无需 UAC 或重启资源管理器。</li>
+              <li>下载并双击运行 <code class="mono">SkiffIME-Windows-Setup.exe</code>，点击「一键安装」完成配置。</li>
+              <li>已安装旧版时，再次运行新版本安装包即可自动识别为「一键升级 / 修复安装」，保留个人词库与设置。</li>
+              <li>按 <code class="mono">Win + Space</code> 切换到「轻舟输入法」开始使用；如需卸载，在「设置 → 应用 → 已安装的应用」或开始菜单中直接卸载。</li>
             </ol>
           </div>
 
           <div id="panel-macos" class="install-panel" role="tabpanel" aria-labelledby="tab-macos" hidden>
             <ol class="step-list">
-              <li>下载并解压 <code class="mono">SkiffIME-macOS.zip</code>，获得 <code class="mono">SkiffIME.app</code>。</li>
-              <li>将 <code class="mono">SkiffIME.app</code> 移动到 <code class="mono">~/Library/Input Methods/</code>。如系统提示无法验证开发者，在终端执行 <code class="mono">xattr -cr ~/Library/Input\ Methods/SkiffIME.app</code>。</li>
-              <li>注销并重新登录账户，随后在「系统设置 → 键盘 → 输入法」中添加「轻舟输入法」。</li>
+              <li>下载并双击打开 <code class="mono">SkiffIME-macOS.dmg</code>（已通过 Apple 开发者签名与公证，支持 Apple Silicon 与 Intel）。</li>
+              <li>运行镜像内的「安装轻舟输入法」，点击「立即安装」即可自动写入并启用输入法，无需手动移动文件或重启电脑。</li>
+              <li>已安装旧版时，运行新版镜像会自动识别为「一键升级」（保留个人词库与设置）或提供「卸载」入口。</li>
             </ol>
           </div>
 
