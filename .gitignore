@@ -1,0 +1,6 @@
+.release-staging/
+.DS_Store
+*.jks
+*.keystore
+*.pass
+*.idsig
