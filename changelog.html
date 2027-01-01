@@ -51,9 +51,36 @@
       <div class="container">
         <article class="release-entry">
           <div class="release-meta">
+            <h2 class="release-version">v0.1.1</h2>
+            <p class="release-date">2027-01-01</p>
+            <span class="release-tag" data-i18n="changelog.tag.current">当前版本</span>
+          </div>
+          <div class="release-groups">
+            <div class="release-group">
+              <h3 data-i18n="changelog.v011.g1.h">跨设备同步与稳定性</h3>
+              <ul>
+                <li data-i18n="changelog.v011.g1.l1">加固跨设备局域网剪贴板同步，打开键盘时自动启动并重连同步服务。</li>
+                <li data-i18n="changelog.v011.g1.l2">优化剪贴板媒体同步初始化与 macOS、Windows 端异常恢复。</li>
+                <li data-i18n="changelog.v011.g1.l3">修复已删除剪贴板文字和媒体在重开键盘后重新出现的问题。</li>
+              </ul>
+            </div>
+
+            <div class="release-group">
+              <h3 data-i18n="changelog.v011.g2.h">四端安装包发布</h3>
+              <ul>
+                <li data-i18n-html="changelog.v011.g2.l1">Windows：发布单文件安装程序 <code class="mono">SkiffIME-Windows-Setup.exe</code>（142 MB）。</li>
+                <li data-i18n-html="changelog.v011.g2.l2">macOS：发布通用安装包 <code class="mono">SkiffIME-macOS.dmg</code>（138 MB），已通过 Developer ID 签名与 Apple 公证。</li>
+                <li data-i18n-html="changelog.v011.g2.l3">Android：发布正式签名安装包 <code class="mono">SkiffIME-Android.apk</code>（252 MB）。</li>
+                <li data-i18n-html="changelog.v011.g2.l4">iOS：已上传 <code class="mono">0.1.1 (1)</code> 构建至 Apple TestFlight。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-entry">
+          <div class="release-meta">
             <h2 class="release-version">v0.1.0</h2>
             <p class="release-date">2026-12-30</p>
-            <span class="release-tag" data-i18n="changelog.tag.current">当前版本</span>
           </div>
           <div class="release-groups">
             <div class="release-group">
@@ -111,7 +138,7 @@
       <div class="footer-left">
         <span class="footer-brand" data-i18n="common.footer.brand">轻舟输入法 SkiffIME</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span>v0.1.0</span>
+        <span data-release-version>v0.1.1</span>
         <span class="footer-sep" aria-hidden="true">/</span>
         <span>© 2026 SkiffIME</span>
       </div>

@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "skiff_lang";
+  const RELEASE_VERSION = (window.SKIFF_RELEASE && window.SKIFF_RELEASE.version) || "v0.1.1";
 
   const PAGE_META = {
     home: {
@@ -61,7 +62,7 @@
     "home.hero.ctaPrimary": "Go to Downloads",
     "home.hero.ctaSecondary": "View All 4 Platforms",
     "home.hero.note":
-      "Current release v0.1.0 — direct installers for Windows, macOS, and Android, plus iOS TestFlight beta.",
+      `Current release ${RELEASE_VERSION} — direct installers for Windows, macOS, and Android, plus iOS TestFlight beta.`,
     "home.pg.mode.quanpin": "Quanpin",
     "home.pg.mode.calc": "Calculator",
     "home.pg.mode.fx": "FX Convert",
@@ -95,7 +96,7 @@
     "home.core.r5.dt": "Local Privacy & Encrypted Sync",
     "home.core.r5.dd":
       "Core typing runs completely offline with zero keystroke uploads. Local learning data and migration backups are encrypted, with optional encrypted sync over your local network.",
-    "home.callout.title": "Get started with SkiffIME v0.1.0",
+    "home.callout.title": `Get started with SkiffIME ${RELEASE_VERSION}`,
     "home.callout.desc":
       "All installers are distributed via direct GitHub Releases links with SHA-256 checksums.",
     "home.callout.primary": "Go to Downloads",
@@ -104,7 +105,7 @@
     // Download
     "download.head.title": "Download SkiffIME",
     "download.head.desc":
-      "Current release v0.1.0. Direct GitHub Releases installers for Windows, macOS, and Android; iOS is currently distributed via Apple TestFlight.",
+      `Current release ${RELEASE_VERSION}. Direct GitHub Releases installers for Windows, macOS, and Android; iOS is currently distributed via Apple TestFlight.`,
     "download.head.releaseBtn": "View Release Details",
     "download.tf.title": "iOS TestFlight Beta",
     "download.tf.body1":
@@ -356,6 +357,14 @@
       "Product updates, typing improvements, and release highlights across official SkiffIME builds.",
     "changelog.head.releaseBtn": "View GitHub Releases",
     "changelog.tag.current": "Current",
+    "changelog.v011.g1.h": "Cross-Device Sync & Reliability",
+    "changelog.v011.g1.l1":
+      "Hardened cross-device LAN clipboard sync with automatic start and reconnect when opening the keyboard.",
+    "changelog.v011.g1.l2":
+      "Improved clipboard media seeding and recovery across macOS and Windows.",
+    "changelog.v011.g1.l3":
+      "Fixed deleted clipboard text and media reappearing after reopening the keyboard via persistent deletion tombstones.",
+    "changelog.v011.g2.h": "Installers & Distribution",
     "changelog.v010.g1.h": "Core Experience & Lexicon",
     "changelog.v010.g1.l1":
       "All four platforms ship with the full 1.9M-entry offline lexicon for fast, network-free typing.",
@@ -455,6 +464,14 @@
       'For privacy questions or feedback, please open an issue on GitHub: <a class="text-link" href="https://github.com/van-fe/skiff-ime-site/issues" target="_blank" rel="noopener noreferrer">https://github.com/van-fe/skiff-ime-site/issues</a>',
 
     // Changelog
+    "changelog.v011.g2.l1":
+      'Windows: released single-file installer <code class="mono">SkiffIME-Windows-Setup.exe</code> (142 MB).',
+    "changelog.v011.g2.l2":
+      'macOS: released Universal installer <code class="mono">SkiffIME-macOS.dmg</code> (138 MB), Developer ID signed and Apple notarized.',
+    "changelog.v011.g2.l3":
+      'Android: released signed installer <code class="mono">SkiffIME-Android.apk</code> (252 MB).',
+    "changelog.v011.g2.l4":
+      'iOS: uploaded <code class="mono">0.1.1 (1)</code> build to Apple TestFlight.',
     "changelog.v010.g2.l1":
       'Released single-file graphical installer <code class="mono">SkiffIME-Windows-Setup.exe</code> (117 MB, no extra runtime required).',
     "changelog.v010.g3.l1":
@@ -511,8 +528,16 @@
     tfComingSoon: { zh: "TestFlight 内测即将开放", en: "TestFlight Beta Coming Soon" },
     heroCtaPrimaryFallback: { zh: "前往下载中心", en: "Go to Downloads" },
     heroNoteFallback: {
-      zh: "当前版本 v0.1.0，提供 Windows、macOS、Android 安装包与 iOS TestFlight 内测入口。",
-      en: "Current release v0.1.0 — direct installers for Windows, macOS, and Android, plus iOS TestFlight beta.",
+      zh: `当前版本 ${RELEASE_VERSION}，提供 Windows、macOS、Android 安装包与 iOS TestFlight 内测入口。`,
+      en: `Current release ${RELEASE_VERSION} — direct installers for Windows, macOS, and Android, plus iOS TestFlight beta.`,
+    },
+    downloadHeadDesc: {
+      zh: (ver) => `当前版本 ${ver}。Windows、macOS 与 Android 提供 GitHub Releases 直链安装包，iOS 端暂时仅通过 Apple TestFlight 分发。`,
+      en: (ver) => `Current release ${ver}. Direct GitHub Releases installers for Windows, macOS, and Android; iOS is currently distributed via Apple TestFlight.`,
+    },
+    homeCalloutTitle: {
+      zh: (ver) => `开始使用轻舟输入法 ${ver}`,
+      en: (ver) => `Get started with SkiffIME ${ver}`,
     },
     heroDetectedNote: {
       zh: (name, ver, size) => `已识别当前系统为 ${name}，安装包 ${ver}（${size}）。`,

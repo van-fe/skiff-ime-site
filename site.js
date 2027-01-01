@@ -776,6 +776,24 @@
     });
   }
 
+  function hydrateReleaseMeta() {
+    const lang = getLang();
+    document.querySelectorAll("[data-release-version]").forEach((el) => {
+      el.textContent = RELEASE.version;
+    });
+    document.querySelectorAll("[data-release-tag-link]").forEach((el) => {
+      el.setAttribute("href", `${RELEASE.releasesUrl}/tag/${RELEASE.version}`);
+    });
+    const downloadDesc = document.querySelector('[data-i18n="download.head.desc"]');
+    if (downloadDesc && UI.downloadHeadDesc) {
+      downloadDesc.textContent = UI.downloadHeadDesc[lang](RELEASE.version);
+    }
+    const calloutTitle = document.querySelector('[data-i18n="home.callout.title"]');
+    if (calloutTitle && UI.homeCalloutTitle) {
+      calloutTitle.textContent = UI.homeCalloutTitle[lang](RELEASE.version);
+    }
+  }
+
   function hydrateHeroCta(detected) {
     const primaryCta = document.getElementById("primary-cta");
     const primaryNote = document.getElementById("primary-cta-note");
@@ -1366,6 +1384,7 @@
 
   const detected = detectPlatform();
   initCopyButtons();
+  hydrateReleaseMeta();
   hydrateHeroCta(detected);
   hydrateHomeStrip(detected);
   hydrateDownloadMatrix(detected);
@@ -1375,6 +1394,7 @@
   const refreshSkinPreview = initSkinPreview();
 
   I18N.onChange(() => {
+    hydrateReleaseMeta();
     hydrateHeroCta(detected);
     hydrateHomeStrip(detected);
     hydrateDownloadMatrix(detected);
